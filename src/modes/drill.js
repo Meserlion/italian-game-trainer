@@ -5,6 +5,8 @@ import { LEVEL_NAMES, describeDue } from '../lib/progress.js'
 import { sounds, moveSound } from '../ui/sound.js'
 
 const OPPONENT_DELAY = 550
+const INTRO_PLIES = 5 // 1.e4 e5 2.Nf3 Nc6 3.Bc4
+const SKIP_KEY = 'italian-trainer.skipIntro'
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** The app plays the opponent; you find your repertoire moves. */
@@ -14,6 +16,7 @@ export class DrillMode {
     this.fixedId = opts.lineId || null
     this.run = 0
     this.session = { done: 0, clean: 0 }
+    this.skipIntro = localStorage.getItem(SKIP_KEY) !== 'off'
   }
 
   mount() {
@@ -44,7 +47,8 @@ export class DrillMode {
   start(line) {
     const run = ++this.run
     this.line = line
-    this.ply = 0
+    this.startPly = this.skipIntro ? INTRO_PLIES : 0
+    this.ply = this.startPly
     this.mistakes = 0
     this.moveErrors = 0 // wrong tries on the current move
     this.hint = 0
@@ -52,7 +56,8 @@ export class DrillMode {
     this.finished = false
     this.message = { kind: 'info', text: 'Get ready…' }
     this.app.board.disableInput()
-    this.app.board.show(START_FEN, { animated: true })
+    const intro = line.plies[this.ply - 1]
+    this.app.board.show(intro ? intro.fenAfter : START_FEN, { lastMove: intro, animated: true })
     this.render()
     wait(350).then(() => run === this.run && this.advance(run))
   }
@@ -189,6 +194,7 @@ export class DrillMode {
             <option value="" ${this.fixedId ? '' : 'selected'}>Smart queue: due lines first</option>
             ${options}
           </select>
+          <label class="check"><input type="checkbox" data-ref="skip" ${this.skipIntro ? 'checked' : ''}> Start after 3.Bc4</label>
         </div>
         <p class="eyebrow group-tag">${esc(group.name)}</p>
         <h2>${esc(line.name)} ${levelPips(p.level)}</h2>
@@ -203,6 +209,11 @@ export class DrillMode {
     app.panel.querySelector('#drill-select').addEventListener('change', (e) => {
       this.fixedId = e.target.value || null
       this.startNext()
+    })
+    app.panel.querySelector('[data-ref=skip]').addEventListener('change', (e) => {
+      this.skipIntro = e.target.checked
+      localStorage.setItem(SKIP_KEY, this.skipIntro ? 'on' : 'off')
+      this.start(this.line)
     })
     app.panel.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => this.act(b.dataset.act)))
     app.controls.innerHTML = this.finished
@@ -251,7 +262,7 @@ export class DrillMode {
     const { app, line, ply } = this
     const q = (r) => app.panel.querySelector(`[data-ref=${r}]`)
     if (!q('dots')) return
-    const mine = line.plies.map((p, i) => ({ p, i })).filter((x) => x.p.color === app.side)
+    const mine = line.plies.map((p, i) => ({ p, i })).filter((x) => x.p.color === app.side && x.i >= this.startPly)
     q('dots').innerHTML = mine
       .map(({ i }) => {
         const cls = i < ply ? (this.flagged.has(i) ? 'done helped' : 'done') : i === ply && !this.finished ? 'now' : ''
