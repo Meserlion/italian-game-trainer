@@ -111,6 +111,31 @@ export const LINES = [
       Be6 {Black challenges the c4 bishop.}
       12.Bxe6 Rxe6 {A rich middlegame with chances for both sides.}`,
   },
+  {
+    id: 'giuoco-d3',
+    group: 'giuoco',
+    name: 'Pianissimo move order: 4.d3',
+    sides: ['w', 'b'],
+    summary:
+      'White plays d3 before c3, the most common choice at club level. The plans match the 5.d3 line: a slow build-up with Re1, Bb3, Nbd2-f1-g3, while Black keeps the bishop safe on a7 and challenges with ...Be6.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5
+      4.d3 {Solid and flexible: e4 is protected and c3 can come later.}
+      Nf6 {Develops and adds pressure on e4.}
+      5.O-O {King safety first.}
+      d6 {Holds e5 and opens the c8 bishop.}
+      6.c3 {Now White has the same set-up as the Giuoco Pianissimo, aiming for d4 one day.}
+      O-O {Black castles too.}
+      7.Re1 {Supports e4 and prepares d4.}
+      a6 {Makes room on a7 so the bishop cannot be hit by d4 or b4.}
+      8.Bb3 {Pre-empts ...Na5 and keeps the bishop on the a2-g8 diagonal.}
+      Ba7 {The bishop goes to its safe square.}
+      9.h3 {Stops ...Bg4.}
+      h6 {Stops Bg5.}
+      10.Nbd2 {The start of the typical knight trip to f1 and g3.}
+      Re8 {Supports e5 against a later d4.}
+      11.Nf1 {The knight continues towards g3, eyeing f5.}
+      Be6 {Black offers a bishop trade to blunt White's best piece. The game is balanced.}`,
+  },
 
   // ───────────────────────────── Evans Gambit ─────────────────────────────
   {
@@ -332,6 +357,7 @@ export const POSITION_NAMES = {
   'e4 e5 Nf3 Nc6 Bc4 Bc5': 'Giuoco Piano',
   'e4 e5 Nf3 Nc6 Bc4 Bc5 c3': 'Giuoco Piano',
   'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3': 'Giuoco Pianissimo',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 d3': 'Giuoco Pianissimo',
   'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3': 'Giuoco Piano: Moller Attack',
   'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5': 'Giuoco Piano: Advance',
   'e4 e5 Nf3 Nc6 Bc4 Bc5 b4': 'Evans Gambit',

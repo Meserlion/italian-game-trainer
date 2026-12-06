@@ -17,14 +17,14 @@ The trainer plays the other side and checks your moves against a curated reperto
 
 | Family | Lines | Train as |
 | --- | --- | --- |
-| Giuoco Piano | Main line 5.d4 with 7.Bd2, Moller Attack 7.Nc3, 6.e5 advance, Giuoco Pianissimo 5.d3 | both |
+| Giuoco Piano | Main line 5.d4 with 7.Bd2, Moller Attack 7.Nc3, 6.e5 advance, Giuoco Pianissimo (5.d3 and 4.d3) | both |
 | Evans Gambit | Lasker Defence, 6...exd4 with 10.Ba3, declined with 4...Bb6 5.a4 | both / White |
 | Two Knights | 4.Ng5 d5 5.exd5 Na5 (6.Bb5+ and 6.d3), quiet 4.d3 | both |
 | Two Knights traps | Fried Liver, Traxler (5.Bxf7+) | White |
 | Two Knights | Fork trick against 4.Nc3 | Black |
 | Sidelines | Hungarian 3...Be7, Paris 3...d6, Blackburne Shilling (trap and refutation) | White / Black |
 
-17 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
+18 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
 
 ## Running it
 
