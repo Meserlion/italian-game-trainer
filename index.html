@@ -31,6 +31,7 @@
           <button type="button" data-side="w" aria-pressed="true"><i class="pawn w"></i>White</button>
           <button type="button" data-side="b" aria-pressed="false"><i class="pawn b"></i>Black</button>
         </div>
+        <button type="button" class="icon-btn" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
         <button type="button" class="icon-btn" id="sound-toggle" title="Sound on/off (M)" aria-label="Toggle sound">🔊</button>
       </div>
     </header>
@@ -46,6 +47,24 @@
     </main>
 
     <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="help" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
+        <h2 id="help-title">Keyboard shortcuts</h2>
+        <dl class="keys">
+          <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>Learn, Drill, Explore, Progress</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step through moves (Learn, Explore)</dd>
+          <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Jump to the start or end of a line</dd>
+          <dt><kbd>H</kbd></dt><dd>Hint in a drill (press twice to see the move)</dd>
+          <dt><kbd>R</kbd></dt><dd>Restart the drill</dd>
+          <dt><kbd>N</kbd> / <kbd>Enter</kbd></dt><dd>Next line</dd>
+          <dt><kbd>F</kbd></dt><dd>Flip the board</dd>
+          <dt><kbd>M</kbd></dt><dd>Sound on or off</dd>
+          <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+        </dl>
+        <p class="muted">Move pieces by dragging, or click a piece and then its destination.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

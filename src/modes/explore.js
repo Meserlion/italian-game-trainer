@@ -22,6 +22,9 @@ export class ExploreMode {
       <div class="comment-card" data-ref="comment"></div>
       <h3 class="sub">Book moves</h3>
       <div class="book" data-ref="book"></div>
+      <h3 class="sub">Lines through this position</h3>
+      <div class="through" data-ref="through"></div>
+      <h3 class="sub">Moves</h3>
       <div data-ref="moves"></div>`
     this.app.controls.innerHTML = `
       <div class="nav-buttons">
@@ -92,9 +95,12 @@ export class ExploreMode {
           .map((b) => {
             const names = [...b.lineIds].map((id) => app.rep.byId.get(id))
             const groups = [...new Set(names.map((l) => app.rep.groups.find((g) => g.id === l.group).name))]
+            // Say where the move leads: a new opening name, the only line, or the families.
+            const dest = openingName([...sans, b.san])
+            const info = dest !== openingName(sans) ? dest : names.length === 1 ? names[0].name : groups.join(' · ')
             return `<button class="book-move" data-san="${esc(b.san)}">
               <span class="book-san">${figurine(b.san)}${esc(b.annotation)}</span>
-              <span class="book-info">${esc(groups.join(' · '))}</span>
+              <span class="book-info">${esc(info)}</span>
               <span class="book-count" title="Lines through this move">${names.length}</span>
             </button>`
           })
@@ -105,6 +111,23 @@ export class ExploreMode {
         const b = book.find((x) => x.san === el.dataset.san)
         this.play({ san: b.san, from: b.from, to: b.to, color: fen.split(' ')[1], fenAfter: b.fenAfter, annotation: b.annotation, comment: b.comment, inBook: true })
         this.update(true)
+      }),
+    )
+    // Lines whose move sequence starts with the current path.
+    const through = outOfBook ? [] : app.rep.lines.filter((l) => sans.every((san, i) => l.plies[i]?.san === san))
+    q('through').innerHTML = through.length
+      ? through
+          .map((l) => {
+            const sides = l.sides.map((s) => `<i class="pawn ${s}" title="Trainable as ${s === 'w' ? 'White' : 'Black'}"></i>`).join('')
+            return `<button class="through-line" data-line="${l.id}"><span>${esc(l.name)}</span><span class="through-sides">${sides}</span></button>`
+          })
+          .join('')
+      : '<p class="muted">None.</p>'
+    $$('.through-line', q('through')).forEach((el) =>
+      el.addEventListener('click', () => {
+        const line = app.rep.byId.get(el.dataset.line)
+        if (!line.sides.includes(app.side)) app.setSide(line.sides[0])
+        app.go('learn', { lineId: line.id })
       }),
     )
     q('moves').innerHTML = moveListHtml(this.history, this.cursor)

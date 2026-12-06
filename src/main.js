@@ -71,7 +71,7 @@ $('#sound-toggle').addEventListener('click', () => {
 })
 
 document.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, select, textarea') || e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.target.closest?.('input, select, textarea') || e.ctrlKey || e.metaKey || e.altKey) return
   if (e.key === 'm' || e.key === 'M') {
     setSound(!soundEnabled())
     syncSound()
@@ -81,9 +81,20 @@ document.addEventListener('keydown', (e) => {
     app.board.flip()
     return
   }
+  if (e.key === '?' || (e.key === '/' && e.shiftKey)) return toggleHelp()
+  if (e.key === 'Escape' && !$('#help').hidden) return toggleHelp(false)
   const n = { 1: 'learn', 2: 'drill', 3: 'explore', 4: 'progress' }[e.key]
   if (n) return app.go(n)
   app.mode?.onKey?.(e)
+})
+
+function toggleHelp(show) {
+  const el = $('#help')
+  el.hidden = show === undefined ? !el.hidden : !show
+}
+$('#help-btn').addEventListener('click', () => toggleHelp())
+$('#help').addEventListener('click', (e) => {
+  if (e.target.id === 'help' || e.target.closest('[data-close]')) toggleHelp(false)
 })
 
 window.addEventListener('hashchange', route)
