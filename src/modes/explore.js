@@ -115,7 +115,9 @@ export class ExploreMode {
     )
     // Lines whose move sequence starts with the current path.
     const through = outOfBook ? [] : app.rep.lines.filter((l) => sans.every((san, i) => l.plies[i]?.san === san))
-    q('through').innerHTML = through.length
+    q('through').innerHTML = through.length > 8
+      ? `<p class="muted">All ${through.length} lines pass through here. Play a few more moves to narrow it down.</p>`
+      : through.length
       ? through
           .map((l) => {
             const sides = l.sides.map((s) => `<i class="pawn ${s}" title="Trainable as ${s === 'w' ? 'White' : 'Black'}"></i>`).join('')
