@@ -102,5 +102,11 @@ syncSideButtons()
 syncSound()
 route()
 
+// Offline support and "Add to home screen". Only in the built site: in development
+// a cache would serve stale files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}))
+}
+
 // Exposed for debugging in the console.
 window.__app = app

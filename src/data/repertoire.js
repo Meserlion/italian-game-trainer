@@ -456,6 +456,54 @@ export const LINES = [
       Ba6 6.Bxa6 {Swap the bishops. Black gets the trade, but it costs time.}
       Nxa6 7.h4 {White uses the time to grab kingside space with h4 and h5. Black's king will find no comfortable home.}`,
   },
+  {
+    id: 'french-bd7-early',
+    group: 'french',
+    name: '3...Bd7: a different move order',
+    sides: ['w'],
+    summary:
+      'Black develops the problem bishop before playing ...c5. White answers with the same set-up as always, and after ...c5 and ...Nc6 the game reaches the 5...Bd7 line by a different route.',
+    moves: `1.e4 e6 2.d4 d5 3.e5
+      Bd7 {A flexible move: Black develops the problem bishop first and waits to see White's set-up.}
+      4.c3 {Supports d4, the same answer as against every French set-up.}
+      c5 5.Nf3 {Defends d4 and e5.}
+      Nc6 6.Be2 {By a different move order this is the 5...Bd7 line, so the same plan applies.}
+      Nge7 7.Na3 cxd4 8.cxd4 Nf5 9.Nc2 Be7 10.O-O`,
+  },
+  {
+    id: 'french-ne7',
+    group: 'french',
+    name: '3...Ne7: straight to f5',
+    sides: ['w'],
+    summary:
+      'Black sends the g8 knight to f5 at once to pressure d4. White supports d4 with c3 and Nf3 and brings the queenside knight to c2, the same plan as in the 5...Bd7 line.',
+    moves: `1.e4 e6 2.d4 d5 3.e5
+      Ne7 {Black heads for f5 with the knight at once, adding pressure on d4.}
+      4.c3 {Supports d4, the usual answer.}
+      c5 5.Nf3 {Another defender for d4.}
+      Nbc6 {Black lines up against d4: the c5 pawn, this knight and soon the other one on f5.}
+      6.Na3! {The knight heads for c2 to protect d4.}
+      Nf5 7.Nc2 {Now d4 is held by the queen, both knights and the c3 pawn.}
+      cxd4 8.cxd4 {Recapture with the pawn and keep the d4-e5 chain.}
+      Be7 9.Bd3 {Develops and challenges the strong f5 knight.}
+      f6 {The usual French break against e5.}
+      10.O-O {White castles. The fight now turns on e5 and the f-file.}`,
+  },
+  {
+    id: 'french-nc6',
+    group: 'french',
+    name: '3...Nc6: attacking with ...f6',
+    sides: ['w'],
+    summary:
+      'Black develops the queenside knight early, which blocks the usual ...c5 break, so Black hits e5 with ...f6 instead. After the trades on e5, White keeps a pawn there that cramps Black for good.',
+    moves: `1.e4 e6 2.d4 d5 3.e5
+      Nc6 {Black puts pressure on d4 straight away, but the knight blocks the c-pawn, so the usual ...c5 break is harder.}
+      4.Nf3 {Defends d4 and e5.}
+      f6 {Black attacks the head of the pawn chain instead.}
+      5.c3 {Keeps d4 solid, so after ...fxe5 White can recapture with the knight.}
+      fxe5 6.Nxe5 {Recapture with the knight, which is strong on e5.}
+      Nxe5 7.dxe5 {The pawn on e5 now cramps Black: the g8 knight has no f6 square and the c8 bishop is still blocked.}`,
+  },
 ]
 
 // Names for key positions, keyed by the moves from the start.
@@ -494,6 +542,9 @@ export const POSITION_NAMES = {
   'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7': 'French Advance: 5...Bd7',
   'e4 e6 d4 d5 e5 c5 c3 Qb6': 'French Advance: 4...Qb6',
   'e4 e6 d4 d5 e5 b6': 'French Advance: 3...b6',
+  'e4 e6 d4 d5 e5 Bd7': 'French Advance: 3...Bd7',
+  'e4 e6 d4 d5 e5 Ne7': 'French Advance: 3...Ne7',
+  'e4 e6 d4 d5 e5 Nc6': 'French Advance: 3...Nc6',
 }
 
 // Extra explanations, keyed by line id and ply number (1 = White's first move).

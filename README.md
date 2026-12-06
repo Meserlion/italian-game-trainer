@@ -17,6 +17,7 @@ The trainer plays the other side and checks your moves against a curated reperto
 - **Explore**: browse the whole repertoire tree from either side, see every book move, and jump from any position to the lines that pass through it.
 - **Progress**: mastery per line, review dates, accuracy and a daily streak, kept separately for White and Black. Progress is stored in your browser; download a backup file to keep it safe or move it to another device.
 - Keyboard shortcuts (press `?`), sound effects, works on phones.
+- Works offline after the first visit, and can be installed as an app ("Add to Home Screen" on a phone, the install icon in desktop Chrome).
 
 ## Repertoire
 
@@ -28,9 +29,9 @@ The trainer plays the other side and checks your moves against a curated reperto
 | Two Knights traps | Fried Liver, Traxler (5.Bxf7+) | White |
 | Two Knights | Fork trick against 4.Nc3 | Black |
 | Sidelines | Hungarian 3...Be7, Paris 3...d6, Blackburne Shilling (trap and refutation) | White / Black |
-| French Advance | 5...Qb6 6.a3 c4, 6...Nh6, 5...Bd7, 4...Qb6 with ...Bb5, 3...b6 | White |
+| French Advance | 5...Qb6 6.a3 c4, 6...Nh6, 5...Bd7, 4...Qb6 with ...Bb5, 3...b6, 3...Bd7, 3...Ne7, 3...Nc6 | White |
 
-23 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
+26 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
 
 ## Running it
 
