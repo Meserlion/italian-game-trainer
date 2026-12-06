@@ -44,6 +44,7 @@ kbd {
   background: var(--panel-2);
 }
 .muted { color: var(--muted); }
+.small { font-size: 0.85rem; margin: 4px 0 0; }
 
 /* ───────────── Top bar ───────────── */
 .topbar {

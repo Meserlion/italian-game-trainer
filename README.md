@@ -11,7 +11,7 @@ The trainer plays the other side and checks your moves against a curated reperto
 ## Features
 
 - **Learn**: step through each line move by move. Every move you play comes with a short explanation of the idea behind it.
-- **Drill**: the trainer plays your opponent and you find your repertoire moves. Wrong moves are flagged, and a hint shows the piece and then the move. You can start drills after 3.Bc4 to skip the moves you already know.
+- **Drill**: the trainer plays your opponent and you find your repertoire moves. Wrong moves are flagged, and a hint shows the piece and then the move. Reviews are blind: the line's name stays hidden until the end, and if you pick another line from your repertoire (4.b4 instead of 4.c3, say), the drill follows you. You can start drills after 3.Bc4 to skip the moves you already know.
 - **Spaced repetition**: lines you play cleanly come back less often (1, 3, 7, 16, then 35 days). Lines you get wrong come back sooner. The smart queue serves due reviews first (weakest first), then new lines. Practising a line before it is due is fine, but only reviews on time raise its level.
 - **Explore**: browse the whole repertoire tree from either side, see every book move, and jump from any position to the lines that pass through it.
 - **Progress**: mastery per line, review dates, accuracy and a daily streak, kept separately for White and Black.

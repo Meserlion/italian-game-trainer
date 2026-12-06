@@ -61,6 +61,9 @@ export class DrillMode {
     this.flagged = new Set() // ply indices where the user needed help
     this.finished = false
     this.early = !this.app.progress.isDue(this.app.side, line.id)
+    // Reviews from the smart queue are "blind": the name stays hidden until the end
+    // (it would give the moves away) and any repertoire move is accepted.
+    this.blind = !this.fixedId && this.app.progress.get(this.app.side, line.id).runs > 0
     this.message = { kind: 'info', text: 'Get ready…' }
     this.app.board.disableInput()
     const intro = line.plies[this.ply - 1]
@@ -98,10 +101,22 @@ export class DrillMode {
 
   onMove(from, to, run) {
     if (run !== this.run || this.finished) return false
-    const { app, line } = this
-    const expected = line.plies[this.ply]
+    const { app } = this
+    let { line } = this
+    let expected = line.plies[this.ply]
     const mv = tryMove(this.fen, from, to)
     if (!mv) return false
+    let switched = false
+    if (mv.san !== expected.san && this.blind) {
+      // Another branch of the repertoire: follow the player's choice.
+      const alt = this.alternative(mv.san)
+      if (alt) {
+        this.line = line = alt
+        expected = alt.plies[this.ply]
+        this.early = !app.progress.isDue(app.side, alt.id)
+        switched = true
+      }
+    }
     if (mv.san === expected.san) {
       this.ply++
       app.board.disableInput()
@@ -110,7 +125,10 @@ export class DrillMode {
       if (!helped) sounds.correct()
       this.message = helped
         ? { kind: 'ok', text: `${mv.san} — that's it. Try to remember it next time.` }
+        : switched
+        ? { kind: 'good', text: `${mv.san} — also in your repertoire. Following that line.` }
         : { kind: 'good', text: `${mv.san} — correct!` }
+      if (switched) this.render()
       // Let the board finish the user's drag, then sync (castling moves the rook too).
       setTimeout(() => {
         if (run !== this.run) return
@@ -146,6 +164,22 @@ export class DrillMode {
     }
     this.updateStatus()
     return false
+  }
+
+  /**
+   * The line to follow after the player picks another repertoire move: one that matches
+   * the moves so far. Prefers lines due for review, then started lines, weakest first.
+   */
+  alternative(san) {
+    const path = [...this.line.plies.slice(0, this.ply).map((p) => p.san), san]
+    const now = Date.now()
+    const rank = (l) => {
+      const p = this.app.progress.get(this.app.side, l.id)
+      return (p.runs ? (p.due <= now ? 0 : 1) : 2) * 10 + p.level
+    }
+    return this.lines
+      .filter((l) => l.plies.length > this.ply + 1 && path.every((s, i) => l.plies[i].san === s))
+      .sort((a, b) => rank(a) - rank(b))[0] || null
   }
 
   showHint() {
@@ -203,8 +237,12 @@ export class DrillMode {
           </select>
           <label class="check"><input type="checkbox" data-ref="skip" ${this.skipIntro ? 'checked' : ''}> Start after 3.Bc4</label>
         </div>
-        <p class="eyebrow group-tag">${esc(group.name)}</p>
-        <h2>${esc(line.name)} ${levelPips(p.level)}</h2>
+        ${this.blind && !this.finished
+          ? `<p class="eyebrow group-tag">Review</p>
+             <h2>Hidden line ${levelPips(p.level)}</h2>
+             <p class="muted small">Play your repertoire: any of your lines counts. The name is revealed at the end.</p>`
+          : `<p class="eyebrow group-tag">${esc(group.name)}</p>
+             <h2>${esc(line.name)} ${levelPips(p.level)}</h2>`}
       </div>
       ${this.early && !this.finished ? `<p class="early-note">Extra practice: the next review is ${describeDue(p.due)}. Mistakes still count, but mastery only goes up once it is due.</p>` : ''}
       <div class="dots" data-ref="dots"></div>
