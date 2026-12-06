@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn the Italian Game chess opening from both sides: guided lessons, drills with spaced repetition and an opening explorer." />
+    <title>Italian Game Trainer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♗</text></svg>" />
+    <link rel="stylesheet" href="./cm-assets/chessboard.css" />
+    <link rel="stylesheet" href="./cm-assets/extensions/markers/markers.css" />
+    <link rel="stylesheet" href="./cm-assets/extensions/arrows/arrows.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#learn" aria-label="Italian Game Trainer home">
+        <span class="brand-mark" aria-hidden="true">♗</span>
+        <span class="brand-text">
+          <strong>Italian Game Trainer</strong>
+          <small>1.e4 e5 2.Nf3 Nc6 3.Bc4</small>
+        </span>
+      </a>
+      <nav class="tabs" aria-label="Mode">
+        <a href="#learn" data-mode="learn">Learn</a>
+        <a href="#drill" data-mode="drill">Drill</a>
+        <a href="#explore" data-mode="explore">Explore</a>
+        <a href="#progress" data-mode="progress">Progress</a>
+      </nav>
+      <div class="top-actions">
+        <div class="side-toggle" role="group" aria-label="Train as">
+          <span class="side-label">Train as</span>
+          <button type="button" data-side="w" aria-pressed="true"><i class="pawn w"></i>White</button>
+          <button type="button" data-side="b" aria-pressed="false"><i class="pawn b"></i>Black</button>
+        </div>
+        <button type="button" class="icon-btn" id="sound-toggle" title="Sound on/off (M)" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-col">
+        <div class="board-wrap">
+          <div id="board" class="board"></div>
+        </div>
+        <div class="board-controls" id="board-controls"></div>
+      </section>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

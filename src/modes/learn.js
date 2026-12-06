@@ -1,0 +1,167 @@
+import { esc, moveListHtml, levelPips, sideName, figurine, $$ } from '../ui/dom.js'
+import { ARROW } from '../ui/board.js'
+import { linesForSide, openingName, START_FEN } from '../lib/tree.js'
+import { moveSound } from '../ui/sound.js'
+
+/** Step through a line move by move, with explanations. */
+export class LearnMode {
+  constructor(app, opts) {
+    this.app = app
+    this.lineId = opts.lineId || null
+    this.ply = 0
+  }
+
+  mount() {
+    this.app.board.setOrientation(this.app.side)
+    if (this.lineId && this.app.rep.byId.get(this.lineId)?.sides.includes(this.app.side)) this.openLine(this.lineId)
+    else this.renderList()
+  }
+
+  onSideChange() {
+    this.app.board.setOrientation(this.app.side, true)
+    const line = this.lineId && this.app.rep.byId.get(this.lineId)
+    if (line && line.sides.includes(this.app.side)) this.render()
+    else this.renderList()
+  }
+
+  // ── Line list ──
+  renderList() {
+    this.lineId = null
+    const { app } = this
+    app.board.show(START_FEN, { animated: true })
+    app.controls.innerHTML = ''
+    const lines = linesForSide(app.side)
+    const groups = app.rep.groups
+      .map((g) => ({ g, lines: lines.filter((l) => l.group === g.id) }))
+      .filter((x) => x.lines.length)
+    app.panel.innerHTML = `
+      <div class="panel-head">
+        <p class="eyebrow">Learn · as ${sideName(app.side)}</p>
+        <h2>Choose a line to study</h2>
+        <p class="muted">${
+          app.side === 'w'
+            ? 'You play White: learn how to answer each of Black\'s defences.'
+            : 'You play Black: learn how to meet each of White\'s tries.'
+        } Pick a line and step through it move by move.</p>
+      </div>
+      ${groups
+        .map(
+          ({ g, lines }) => `
+        <section class="group">
+          <h3>${esc(g.name)}</h3>
+          <p class="group-blurb">${esc(g.blurb)}</p>
+          <ul class="line-list">
+            ${lines
+              .map((l) => {
+                const p = app.progress.get(app.side, l.id)
+                return `<li><button class="line-item" data-line="${l.id}">
+                  <span class="line-name">${esc(l.name)}</span>
+                  <span class="line-meta">${l.plies.length} moves ${levelPips(p.level)}</span>
+                </button></li>`
+              })
+              .join('')}
+          </ul>
+        </section>`,
+        )
+        .join('')}`
+    $$('.line-item', app.panel).forEach((b) => b.addEventListener('click', () => this.openLine(b.dataset.line)))
+  }
+
+  // ── Single line ──
+  openLine(id) {
+    this.lineId = id
+    this.ply = 0
+    this.render()
+    this.app.panel.scrollTop = 0
+  }
+
+  get line() {
+    return this.app.rep.byId.get(this.lineId)
+  }
+
+  render() {
+    const { app, line } = this
+    const group = app.rep.groups.find((g) => g.id === line.group)
+    app.panel.innerHTML = `
+      <div class="panel-head">
+        <button class="link back" data-act="back">← All lines</button>
+        <p class="eyebrow">${esc(group.name)} · as ${sideName(app.side)}</p>
+        <h2>${esc(line.name)}</h2>
+        <p class="summary">${esc(line.summary)}</p>
+      </div>
+      <div class="opening-name" data-ref="name"></div>
+      <div class="comment-card" data-ref="comment"></div>
+      <div data-ref="moves"></div>
+      <div class="panel-actions">
+        <button class="btn primary" data-act="drill">Drill this line</button>
+      </div>`
+    app.controls.innerHTML = `
+      <div class="nav-buttons">
+        <button class="btn icon" data-nav="start" title="Start (Home)" aria-label="Go to start">⏮</button>
+        <button class="btn icon" data-nav="prev" title="Back (←)" aria-label="Previous move">◀</button>
+        <button class="btn icon primary" data-nav="next" title="Next (→)" aria-label="Next move">▶</button>
+        <button class="btn icon" data-nav="end" title="End (End)" aria-label="Go to end">⏭</button>
+      </div>`
+    app.panel.querySelector('[data-act=back]').addEventListener('click', () => this.renderList())
+    app.panel.querySelector('[data-act=drill]').addEventListener('click', () => app.go('drill', { lineId: line.id }))
+    $$('[data-nav]', app.controls).forEach((b) =>
+      b.addEventListener('click', () => this.nav(b.dataset.nav)),
+    )
+    this.update(false)
+  }
+
+  nav(where) {
+    const n = this.line.plies.length
+    const target = { start: 0, prev: this.ply - 1, next: this.ply + 1, end: n }[where]
+    this.goto(target)
+  }
+
+  goto(ply) {
+    const n = this.line.plies.length
+    ply = Math.max(0, Math.min(n, ply))
+    if (ply === this.ply) return
+    const forward = ply === this.ply + 1
+    this.ply = ply
+    if (forward) moveSound(this.line.plies[ply - 1].san)
+    this.update(true)
+  }
+
+  update(animated) {
+    const { app, line, ply } = this
+    const last = line.plies[ply - 1]
+    const next = line.plies[ply]
+    app.board.show(last ? last.fenAfter : START_FEN, { lastMove: last, animated }).then(() => {
+      if (next && this.ply === ply && this.lineId === line.id) app.board.arrow(next.from, next.to, next.color === app.side ? ARROW.next : ARROW.book)
+    })
+    const q = (r) => app.panel.querySelector(`[data-ref=${r}]`)
+    q('name').textContent = openingName(line.plies.slice(0, ply).map((p) => p.san))
+    const yours = last && last.color === app.side
+    q('comment').innerHTML = last
+      ? `<div class="comment-move ${yours ? 'yours' : 'theirs'}">
+           <span class="who">${yours ? 'Your move' : 'Opponent'}</span>
+           <strong>${Math.ceil(ply / 2)}${last.color === 'w' ? '.' : '...'}${figurine(last.san)}${esc(last.annotation)}</strong>
+         </div>
+         <p>${esc(last.comment) || '<span class="muted">A natural developing move.</span>'}</p>`
+      : `<p class="muted">Press <kbd>→</kbd> or ▶ to play through the line. The arrow shows the next move; ${
+          app.side === 'w' ? 'green arrows are your moves.' : 'green arrows are your moves as Black.'
+        }</p>`
+    q('moves').innerHTML = moveListHtml(line.plies, ply)
+    $$('.mv.click', q('moves')).forEach((el) => el.addEventListener('click', () => this.goto(Number(el.dataset.ply))))
+    const cur = q('moves').querySelector('.mv.current')
+    cur?.scrollIntoView({ block: 'nearest' })
+    const ctl = app.controls
+    ctl.querySelector('[data-nav=prev]').disabled = ply === 0
+    ctl.querySelector('[data-nav=start]').disabled = ply === 0
+    ctl.querySelector('[data-nav=next]').disabled = ply === line.plies.length
+    ctl.querySelector('[data-nav=end]').disabled = ply === line.plies.length
+  }
+
+  onKey(e) {
+    if (!this.lineId) return
+    const map = { ArrowLeft: 'prev', ArrowRight: 'next', Home: 'start', End: 'end' }
+    if (map[e.key]) {
+      e.preventDefault()
+      this.nav(map[e.key])
+    } else if (e.key === 'Escape') this.renderList()
+  }
+}
