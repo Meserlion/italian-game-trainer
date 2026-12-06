@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Learn the Italian Game chess opening from both sides: guided lessons, drills with spaced repetition and an opening explorer." />
+    <meta name="theme-color" content="#15171a" />
+    <meta property="og:title" content="Italian Game Trainer" />
+    <meta property="og:description" content="Learn the Italian Game from both sides: lessons, drills and spaced repetition." />
     <title>Italian Game Trainer</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♗</text></svg>" />
     <link rel="stylesheet" href="./cm-assets/chessboard.css" />
@@ -36,10 +39,11 @@
       </div>
     </header>
 
+    <noscript><p style="padding:24px">The Italian Game Trainer needs JavaScript to run.</p></noscript>
     <main class="layout">
       <section class="board-col">
         <div class="board-wrap">
-          <div id="board" class="board"></div>
+          <div id="board" class="board" role="application" aria-label="Chess board. Drag or click pieces to move."></div>
         </div>
         <div class="board-controls" id="board-controls"></div>
       </section>
