@@ -42,8 +42,13 @@ export class LearnMode {
           app.side === 'w'
             ? 'You play White: learn how to answer each of Black\'s defences.'
             : 'You play Black: learn how to meet each of White\'s tries.'
-        } Pick a line and step through it move by move.</p>
+        }</p>
       </div>
+      <ol class="how">
+        <li><b>Learn</b><span>Step through a line and read why each move is played.</span></li>
+        <li><b>Drill</b><span>The trainer plays the other side. You find your moves.</span></li>
+        <li><b>Review</b><span>Lines come back for review just before you forget them.</span></li>
+      </ol>
       ${groups
         .map(
           ({ g, lines }) => `

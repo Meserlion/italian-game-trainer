@@ -330,3 +330,8 @@ h2 .pips { margin-left: 6px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.kbd-tip { margin: 10px 0 0; font-size: 13px; }
+.how { list-style: none; counter-reset: how; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.how li { counter-increment: how; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.how li b { display: block; color: var(--text); font-size: 13.5px; margin-bottom: 2px; }
+.how li b::before { content: counter(how); display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; margin-right: 6px; vertical-align: 1px; }

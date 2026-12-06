@@ -206,10 +206,7 @@ export class DrillMode {
     })
     app.panel.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => this.act(b.dataset.act)))
     app.controls.innerHTML = this.finished
-      ? `<div class="nav-buttons">
-           <button class="btn" data-act="retry">↻ Retry</button>
-           <button class="btn primary" data-act="next">Next line →</button>
-         </div>`
+      ? `<p class="muted kbd-tip">Press <kbd>Enter</kbd> for the next line</p>`
       : `<div class="nav-buttons">
            <button class="btn" data-act="hint" title="Hint (H)">💡 Hint</button>
            <button class="btn" data-act="restart" title="Restart line (R)">↻ Restart</button>
@@ -243,10 +240,8 @@ export class DrillMode {
     if (a === 'hint') this.showHint()
     else if (a === 'restart' || a === 'retry') this.start(this.line)
     else if (a === 'skip' || a === 'next') {
-      if (this.fixedId && a === 'skip') this.fixedId = null
-      if (this.fixedId && a === 'next') {
-        this.fixedId = null
-      }
+      // Leaving a hand-picked line returns to the smart queue.
+      this.fixedId = null
       this.startNext(this.line.id)
     } else if (a === 'study') this.app.go('learn', { lineId: this.line.id })
   }
@@ -282,11 +277,8 @@ export class DrillMode {
   updateStatus() {
     const el = this.app.panel.querySelector('[data-ref=status]')
     if (!el) return
-    if (this.finished) {
-      el.className = 'status good'
-      el.textContent = 'Line finished.'
-      return
-    }
+    el.hidden = this.finished
+    if (this.finished) return
     el.className = `status ${this.message.kind}`
     el.textContent = this.message.text
   }
