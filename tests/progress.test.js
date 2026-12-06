@@ -100,6 +100,18 @@ describe('Progress', () => {
     expect(q.get('w', 'a').level).toBe(MAX_LEVEL)
   })
 
+  it('next line branches off early from the one just played', () => {
+    const mk = (id, moves) => ({ id, plies: moves.split(' ').map((san) => ({ san })) })
+    const ls = [mk('a', 'e4 e5 Nf3 Nc6 Bc4 Bc5'), mk('a2', 'e4 e5 Nf3 Nc6 Bc4 Nf6'), mk('f', 'e4 e6 d4 d5')]
+    const p = new Progress(memoryStorage(), () => 0)
+    p.record('w', 'a', 0)
+    expect(p.pickNext('w', ls, 'a').id).toBe('f') // not a2, which repeats five moves
+    p.record('w', 'a', 1) // reviews too: both due at level 0, the less similar one first
+    p.record('w', 'a2', 1)
+    p.record('w', 'f', 1)
+    expect(p.pickNext('w', ls, 'a').id).toBe('f')
+  })
+
   it('survives broken storage', () => {
     const p = new Progress({ getItem: () => '{nope', setItem: () => { throw new Error('full') } }, () => 0)
     expect(() => p.record('w', 'a', 0)).not.toThrow()

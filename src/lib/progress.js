@@ -84,19 +84,24 @@ export class Progress {
   }
 
   /**
-   * The line to drill next: reviews that are due (weakest first), then new lines in
-   * repertoire order, then, when everything is done, the line due soonest.
+   * The line to drill next: reviews that are due (weakest first), then new lines, then,
+   * when everything is done, the line due soonest. `excludeId` is the line just played:
+   * it is skipped, and lines that share fewer opening moves with it come first, so
+   * "next line" never feels like a replay of the same moves.
    */
   pickNext(side, lines, excludeId = null) {
     const pool = lines.filter((l) => l.id !== excludeId)
     if (!pool.length) return lines[0]
+    const prev = lines.find((l) => l.id === excludeId)
     const now = this.now()
-    const scored = pool.map((l, i) => ({ l, i, p: this.get(side, l.id) }))
-    const reviews = scored.filter((s) => s.p.runs > 0 && s.p.due <= now).sort((a, b) => a.p.level - b.p.level || a.p.due - b.p.due || a.i - b.i)
+    const scored = pool.map((l, i) => ({ l, i, p: this.get(side, l.id), o: sharedPlies(prev, l) }))
+    const reviews = scored
+      .filter((s) => s.p.runs > 0 && s.p.due <= now)
+      .sort((a, b) => a.p.level - b.p.level || a.o - b.o || a.p.due - b.p.due || a.i - b.i)
     if (reviews.length) return reviews[0].l
-    const fresh = scored.find((s) => s.p.runs === 0)
-    if (fresh) return fresh.l
-    return scored.sort((a, b) => a.p.due - b.p.due || a.i - b.i)[0].l
+    const fresh = scored.filter((s) => s.p.runs === 0).sort((a, b) => a.o - b.o || a.i - b.i)
+    if (fresh.length) return fresh[0].l
+    return scored.sort((a, b) => a.p.due - b.p.due || a.o - b.o || a.i - b.i)[0].l
   }
 
   /** due counts started lines whose review is due; fresh counts lines never played. */
@@ -156,6 +161,14 @@ export function describeDue(due, now = Date.now()) {
   if (days <= 0) return 'later today'
   if (days === 1) return 'tomorrow'
   return `in ${days} days`
+}
+
+/** How many opening plies two lines have in common (0 if either has no moves). */
+export function sharedPlies(a, b) {
+  if (!a?.plies || !b?.plies) return 0
+  let n = 0
+  while (n < a.plies.length && n < b.plies.length && a.plies[n].san === b.plies[n].san) n++
+  return n
 }
 
 /** Local calendar day as YYYY-MM-DD. */
