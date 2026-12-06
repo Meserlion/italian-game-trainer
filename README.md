@@ -4,6 +4,8 @@ Learn the Italian Game (**1.e4 e5 2.Nf3 Nc6 3.Bc4**) from **both sides of the bo
 Play as White against Black's main defences, or as Black against White's main attacks.
 The trainer plays the other side and checks your moves against a curated repertoire.
 
+![Learn mode: the Fried Liver attack, with the next move arrow and an explanation for every move](docs/screenshot.jpg)
+
 ## Features
 
 - **Learn**: step through each line move by move. Every move you play comes with a short explanation of the idea behind it.
