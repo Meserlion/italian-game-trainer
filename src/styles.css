@@ -400,3 +400,18 @@ h2 .pips { margin-left: 6px; }
 .toast.bad { border-color: var(--bad); }
 .backup { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .backup .panel-actions { margin-top: 8px; }
+
+/* ───────────── Play and puzzles ───────────── */
+.play-settings, .puzzle-theme { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.play-settings label:not(.check), .puzzle-theme { display: flex; flex-direction: column; gap: 4px; }
+.play-settings select, .puzzle-theme select {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px;
+}
+.coach-card, .lesson { border-radius: 10px; padding: 12px 14px; margin: 10px 0; border: 1px solid var(--line); background: var(--panel-2); }
+.coach-card p, .lesson p { margin: 4px 0; line-height: 1.45; }
+.coach-card.bad { border-color: rgba(229, 96, 79, 0.6); background: rgba(229, 96, 79, 0.1); }
+.coach-card.tip { border-color: rgba(122, 167, 217, 0.5); background: rgba(122, 167, 217, 0.08); }
+.lesson { border-color: rgba(108, 191, 114, 0.45); background: rgba(108, 191, 114, 0.08); }
+.small-stats { margin-top: 12px; grid-template-columns: repeat(3, 1fr); }
+.up { color: var(--good); font-size: 0.7em; }
+.down { color: var(--bad); font-size: 0.7em; }

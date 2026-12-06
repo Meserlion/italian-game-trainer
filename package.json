@@ -8,7 +8,8 @@
     "build": "node scripts/copy-assets.mjs && vite build",
     "preview": "vite preview",
     "deploy": "node scripts/deploy.mjs",
-    "engine-check": "node scripts/engine-check.mjs"
+    "engine-check": "node scripts/engine-check.mjs",
+    "fetch-puzzles": "node scripts/fetch-puzzles.mjs"
   },
   "license": "MIT",
   "description": "Learn the Italian Game chess opening from both sides",

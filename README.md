@@ -15,6 +15,8 @@ The trainer plays the other side and checks your moves against a curated reperto
 - **Drill**: the trainer plays your opponent and you find your repertoire moves. Wrong moves are flagged, and a hint shows the piece and then the move. Reviews are blind: the line's name stays hidden until the end, and if you pick another line from your repertoire (4.b4 instead of 4.c3, say), the drill follows you. You can start drills after 3.Bc4 to skip the moves you already know.
 - **Spaced repetition**: lines you play cleanly come back less often (1, 3, 7, 16, then 35 days). Lines you get wrong come back sooner. The smart queue serves due reviews first (weakest first), then new lines. Practising a line before it is due is fine, but only reviews on time raise its level.
 - **Explore**: browse the whole repertoire tree from either side, see every book move, and jump from any position to the lines that pass through it.
+- **Puzzles**: 444 easy tactics puzzles (600–1400) from the Lichess puzzle database: mates in one and two, forks, pins, skewers, hanging pieces, back-rank mates and more. You get a puzzle rating, puzzles are picked near it, and each pattern is explained after you solve it.
+- **Play**: practice games against a built-in engine at four strengths (about 400 to 1000). It opens with the repertoire, then thinks for itself. The coach stops you when a move hangs material or allows mate, shows the threat on the board and offers a takeback, and points out free captures you missed.
 - **Progress**: mastery per line, review dates, accuracy and a daily streak, kept separately for White and Black. Progress is stored in your browser; download a backup file to keep it safe or move it to another device.
 - Keyboard shortcuts (press `?`), sound effects, works on phones.
 - Works offline after the first visit, and can be installed as an app ("Add to Home Screen" on a phone, the install icon in desktop Chrome).
@@ -71,6 +73,7 @@ Vanilla JavaScript with [Vite](https://vitejs.dev/), [chess.js](https://github.c
 
 ## Credits
 
+- Puzzles: [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0), refreshed with `npm run fetch-puzzles`
 - Board: cm-chessboard by Stefan Haack (MIT)
 - Chess rules: chess.js by Jeff Hlywa (BSD-2-Clause)
 - Pieces: Wikimedia chess set by Colin M.L. Burnett, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
