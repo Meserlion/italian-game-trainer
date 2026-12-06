@@ -52,7 +52,7 @@ export class ProgressMode {
                     <td class="pt-name"><button class="link" data-line="${l.id}">${esc(l.name)}</button></td>
                     <td>${levelPips(p.level)}<small>${LEVEL_NAMES[p.level]}</small></td>
                     <td class="pt-num" title="Runs · perfect rate">${p.runs} · ${acc}</td>
-                    <td class="pt-due ${p.due <= Date.now() ? 'due' : ''}">${p.runs ? describeDue(p.due) : 'new'}</td>
+                    <td class="pt-due ${p.runs && p.due <= Date.now() ? 'due' : ''}">${p.runs ? describeDue(p.due) : 'new'}</td>
                   </tr>`
                 })
                 .join('')}</tbody>

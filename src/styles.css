@@ -204,6 +204,7 @@ h2 .pips { margin-left: 6px; }
 .fig { font-size: 1.12em; line-height: 1; }
 .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
 .tag.warn { background: rgba(201, 180, 88, 0.15); color: var(--ok); }
+.tag.due { background: rgba(224, 122, 79, 0.18); color: var(--accent-2); margin-right: 6px; }
 
 .movelist {
   display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: baseline;
@@ -384,3 +385,13 @@ h2 .pips { margin-left: 6px; }
 .review strong { color: var(--text); margin-right: 4px; }
 
 .btn.auto { min-width: 96px; }
+
+.early-note {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--info);
+  background: var(--panel-2);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

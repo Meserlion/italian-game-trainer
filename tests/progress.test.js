@@ -21,13 +21,33 @@ describe('Progress', () => {
     p.record('w', 'a', 0)
     expect(p.get('w', 'a').level).toBe(1)
     expect(p.get('w', 'a').due).toBe(DAY)
-    for (let i = 0; i < 10; i++) p.record('w', 'a', 0)
+    for (let i = 0; i < 10; i++) {
+      now = p.get('w', 'a').due
+      p.record('w', 'a', 0)
+    }
     expect(p.get('w', 'a').level).toBe(MAX_LEVEL)
   })
 
+  it('practising early keeps the level and the review date', () => {
+    let now = 0
+    const p = new Progress(memoryStorage(), () => now)
+    p.record('w', 'a', 0)
+    now = DAY / 2
+    const r = p.record('w', 'a', 0)
+    expect(r.early).toBe(true)
+    expect(p.get('w', 'a')).toMatchObject({ level: 1, due: DAY, runs: 2, clean: 2 })
+    p.record('w', 'a', 1) // mistakes still count, and make it due now
+    expect(p.get('w', 'a')).toMatchObject({ level: 0, due: DAY / 2 })
+  })
+
   it('mistakes drop levels, more mistakes drop more', () => {
-    const p = new Progress(memoryStorage(), () => 0)
-    for (let i = 0; i < 4; i++) p.record('w', 'a', 0)
+    let now = 0
+    const p = new Progress(memoryStorage(), () => now)
+    for (let i = 0; i < 4; i++) {
+      now = p.get('w', 'a').due
+      p.record('w', 'a', 0)
+    }
+    now = p.get('w', 'a').due
     p.record('w', 'a', 1)
     expect(p.get('w', 'a').level).toBe(3)
     p.record('w', 'a', 3)
@@ -52,7 +72,10 @@ describe('Progress', () => {
     expect(p.pickNext('w', lines, 'b').id).toBe('c')
     p.record('w', 'b', 0)
     p.record('w', 'c', 0)
-    p.record('w', 'c', 0) // nothing due: c due in 3 days, a and b tomorrow
+    p.record('w', 'c', 1) // c back to level 0 and due now
+    expect(p.pickNext('w', lines).id).toBe('c')
+    now = DAY / 2
+    p.record('w', 'c', 0) // nothing due: a, b and c all due tomorrow, a first by date order
     expect(p.pickNext('w', lines).id).toBe('a')
     now = 10 * DAY
     expect(p.pickNext('w', lines).id).toBe('a')
@@ -87,9 +110,32 @@ describe('activity', () => {
     expect(p.activity().streak).toBe(0)
   })
 
+  it('does not lose a day of the streak across a DST change', () => {
+    // Late in the day after the spring change (Europe and US both change in March).
+    for (const [y, m, d] of [[2026, 2, 8], [2026, 2, 29]]) {
+      let now = new Date(y, m, d - 1, 12).getTime()
+      const p = new Progress(memoryStorage(), () => now)
+      p.record('w', 'a', 0)
+      now = new Date(y, m, d, 12).getTime()
+      p.record('w', 'a', 0)
+      now = new Date(y, m, d + 1, 0, 30).getTime()
+      p.record('w', 'a', 0)
+      expect(p.activity().streak).toBe(3)
+    }
+  })
+
   it('daily log does not show up as a line', () => {
     const p = new Progress(memoryStorage(), () => 0)
     p.record('w', 'a', 0)
-    expect(p.summary('w', lines).started).toBe(1)
+    expect(p.summary('w', lines)).toMatchObject({ started: 1, fresh: 2, due: 0 })
+  })
+
+  it('serves due reviews before new lines', () => {
+    let now = 0
+    const p = new Progress(memoryStorage(), () => now)
+    p.record('w', 'c', 0)
+    now = 2 * DAY
+    expect(p.pickNext('w', lines).id).toBe('c')
+    expect(p.summary('w', lines).due).toBe(1)
   })
 })

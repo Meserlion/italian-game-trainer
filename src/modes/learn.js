@@ -40,9 +40,9 @@ export class LearnMode {
     const first = lines[0]
     const banner = sum.started
       ? `<div class="banner">
-          <div><b>${sum.due ? `${sum.due} line${sum.due > 1 ? 's' : ''} due for review` : 'All caught up'}</b>
-          <span>${streak ? `🔥 ${streak}-day streak · ` : ''}${sum.mastered}/${sum.total} lines strong</span></div>
-          <button class="btn primary" data-act="drill">${sum.due ? 'Review now' : 'Drill anyway'}</button>
+          <div><b>${sum.due ? `${sum.due} line${sum.due > 1 ? 's' : ''} due for review` : sum.fresh ? `${sum.fresh} new line${sum.fresh > 1 ? 's' : ''} to learn` : 'All caught up'}</b>
+          <span>${streak ? `🔥 ${streak}-day streak · ` : ''}${sum.mastered}/${sum.total} lines strong${sum.due && sum.fresh ? ` · ${sum.fresh} new` : ''}</span></div>
+          <button class="btn primary" data-act="drill">${sum.due ? 'Review now' : sum.fresh ? 'Drill a new line' : 'Practise anyway'}</button>
         </div>`
       : `<div class="banner">
           <div><b>New here?</b><span>Start with the ${esc(first.name.split(':')[0])} of the ${esc(app.rep.groups.find((g) => g.id === first.group).name)}.</span></div>
@@ -76,7 +76,7 @@ export class LearnMode {
                 const p = app.progress.get(app.side, l.id)
                 return `<li><button class="line-item" data-line="${l.id}">
                   <span class="line-name">${esc(l.name)}</span>
-                  <span class="line-meta">${l.plies.length} moves ${levelPips(p.level)}</span>
+                  <span class="line-meta">${p.runs && app.progress.isDue(app.side, l.id) ? '<span class="tag due">due</span>' : ''}${Math.ceil(l.plies.length / 2)} moves ${levelPips(p.level)}</span>
                 </button></li>`
               })
               .join('')}

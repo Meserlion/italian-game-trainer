@@ -1,4 +1,4 @@
-import { esc, moveListHtml, levelPips, sideName, figurine, $$ } from '../ui/dom.js'
+import { esc, moveListHtml, levelPips, sideName, figurine, toast } from '../ui/dom.js'
 import { ARROW, tryMove } from '../ui/board.js'
 import { linesForSide, bookMoves, openingName, START_FEN } from '../lib/tree.js'
 import { LEVEL_NAMES, describeDue } from '../lib/progress.js'
@@ -25,10 +25,16 @@ export class DrillMode {
   }
 
   unmount() {
+    this.recordAbandoned()
     this.run++
   }
 
   onSideChange() {
+    // The run belonged to the other side.
+    if (!this.finished && this.mistakes) {
+      this.app.progress.record(this.app.side === 'w' ? 'b' : 'w', this.line.id, this.mistakes)
+      this.finished = true
+    }
     this.app.board.setOrientation(this.app.side, true)
     const fixed = this.fixedId && this.app.rep.byId.get(this.fixedId)
     if (fixed && !fixed.sides.includes(this.app.side)) this.fixedId = null
@@ -54,6 +60,7 @@ export class DrillMode {
     this.hint = 0
     this.flagged = new Set() // ply indices where the user needed help
     this.finished = false
+    this.early = !this.app.progress.isDue(this.app.side, line.id)
     this.message = { kind: 'info', text: 'Get ready…' }
     this.app.board.disableInput()
     const intro = line.plies[this.ply - 1]
@@ -163,10 +170,10 @@ export class DrillMode {
     const { app, line } = this
     this.finished = true
     app.board.disableInput()
-    const { before, after } = app.progress.record(app.side, line.id, this.mistakes)
+    const { before, after, early } = app.progress.record(app.side, line.id, this.mistakes)
     this.session.done++
     if (!this.mistakes) this.session.clean++
-    this.result = { before, after }
+    this.result = { before, after, early }
     if (!this.mistakes) sounds.done()
     this.render()
   }
@@ -191,7 +198,7 @@ export class DrillMode {
         <div class="drill-picker">
           <label for="drill-select" class="eyebrow">Drill · as ${sideName(app.side)}</label>
           <select id="drill-select">
-            <option value="" ${this.fixedId ? '' : 'selected'}>Smart queue: due lines first</option>
+            <option value="" ${this.fixedId ? '' : 'selected'}>Smart queue: reviews, then new lines</option>
             ${options}
           </select>
           <label class="check"><input type="checkbox" data-ref="skip" ${this.skipIntro ? 'checked' : ''}> Start after 3.Bc4</label>
@@ -199,6 +206,7 @@ export class DrillMode {
         <p class="eyebrow group-tag">${esc(group.name)}</p>
         <h2>${esc(line.name)} ${levelPips(p.level)}</h2>
       </div>
+      ${this.early && !this.finished ? `<p class="early-note">Extra practice: the next review is ${describeDue(p.due)}. Mistakes still count, but mastery only goes up once it is due.</p>` : ''}
       <div class="dots" data-ref="dots"></div>
       <div class="status" data-ref="status"></div>
       ${this.finished ? this.resultHtml() : ''}
@@ -207,6 +215,7 @@ export class DrillMode {
       <div data-ref="moves"></div>
       <p class="session muted" data-ref="session"></p>`
     app.panel.querySelector('#drill-select').addEventListener('change', (e) => {
+      this.recordAbandoned()
       this.fixedId = e.target.value || null
       this.startNext()
     })
@@ -229,7 +238,7 @@ export class DrillMode {
   }
 
   resultHtml() {
-    const { before, after } = this.result
+    const { before, after, early } = this.result
     const clean = this.mistakes === 0
     const up = after.level > before.level, down = after.level < before.level
     return `<div class="result ${clean ? 'clean' : 'mixed'}">
@@ -239,6 +248,7 @@ export class DrillMode {
         <p>${clean ? 'No mistakes.' : `${this.mistakes} move${this.mistakes > 1 ? 's' : ''} needed help.`}
            Mastery: <strong>${LEVEL_NAMES[after.level]}</strong> ${up ? '▲' : down ? '▼' : ''}
            · next review ${describeDue(after.due)}.</p>
+        ${early && clean ? '<p class="muted">Practised early, so mastery only goes up when the line is due. That keeps the spacing honest.</p>' : ''}
         ${this.reviewHtml()}
         <div class="result-actions">
           <button class="btn" data-act="study">Study in Learn</button>
@@ -263,7 +273,16 @@ export class DrillMode {
     return `<div class="review"><p class="eyebrow">Remember</p><ul>${items}</ul></div>`
   }
 
+  /** An abandoned run with mistakes still counts, so restarting cannot hide them. */
+  recordAbandoned() {
+    if (this.finished || !this.mistakes) return
+    this.app.progress.record(this.app.side, this.line.id, this.mistakes)
+    this.finished = true
+    toast(`${this.mistakes} mistake${this.mistakes > 1 ? 's' : ''} recorded for ${this.line.name.split(':')[0]}`)
+  }
+
   act(a) {
+    if (a !== 'hint') this.recordAbandoned()
     if (a === 'hint') this.showHint()
     else if (a === 'restart' || a === 'retry') this.start(this.line)
     else if (a === 'skip' || a === 'next') {
@@ -315,7 +334,7 @@ export class DrillMode {
   onKey(e) {
     const k = e.key.toLowerCase()
     if (k === 'h') this.showHint()
-    else if (k === 'r') this.start(this.line)
+    else if (k === 'r') this.act('restart')
     else if (k === 'n' || (this.finished && (e.key === 'Enter' || e.key === ' '))) {
       e.preventDefault()
       this.act(this.finished ? 'next' : 'skip')
