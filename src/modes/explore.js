@@ -89,7 +89,7 @@ export class ExploreMode {
       ? `<div class="comment-move"><strong>${Math.ceil(this.cursor / 2)}${last.color === 'w' ? '.' : '...'}${figurine(last.san)}${esc(last.annotation)}</strong>
          ${last.inBook ? '' : '<span class="tag warn">not in repertoire</span>'}</div>
          <p>${esc(last.comment) || (last.inBook ? '' : '<span class="muted">This move is not covered by the trainer. Go back to return to the book.</span>')}</p>`
-      : '<p class="muted">The Italian Game starts 1.e4 e5 2.Nf3 Nc6 3.Bc4. Click a book move or drag a piece.</p>'
+      : '<p class="muted">The Italian Game starts 1.e4 e5 2.Nf3 Nc6 3.Bc4. Against 1...e6, White plays the French Advance: 2.d4 d5 3.e5. Click a book move or drag a piece.</p>'
     q('book').innerHTML = book.length
       ? book
           .map((b) => {

@@ -24,9 +24,10 @@ describe('repertoire', () => {
     for (const l of LINES) expect(groups.has(l.group), l.id).toBe(true)
   })
 
-  it('every line is legal and starts with the Italian', () => {
+  it('every line is legal and starts with its opening', () => {
+    const START = { french: 'e4 e6 d4 d5 e5' }
     for (const line of rep.lines) {
-      expect(line.plies.slice(0, 5).map((p) => p.san).join(' '), line.id).toBe('e4 e5 Nf3 Nc6 Bc4')
+      expect(line.plies.slice(0, 5).map((p) => p.san).join(' '), line.id).toBe(START[line.group] || 'e4 e5 Nf3 Nc6 Bc4')
       expect(line.plies.length, line.id).toBeGreaterThanOrEqual(8)
     }
   })
@@ -77,6 +78,7 @@ describe('repertoire', () => {
   it('names the main openings', () => {
     expect(openingName('e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4'.split(' '))).toBe('Evans Gambit Accepted')
     expect(openingName('e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7'.split(' '))).toBe('Fried Liver Attack')
+    expect(openingName('e4 e6 d4 d5 e5 c5'.split(' '))).toBe('French: Advance Variation')
   })
 
   it('the Shilling trap ends in mate', () => {

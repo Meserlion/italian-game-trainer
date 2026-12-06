@@ -14,6 +14,7 @@ export const GROUPS = [
   { id: 'evans', name: 'Evans Gambit', blurb: '3...Bc5 4.b4: a pawn for time and a big centre.' },
   { id: 'twoknights', name: 'Two Knights Defence', blurb: '3...Nf6: Black counter-attacks e4.' },
   { id: 'sidelines', name: 'Sidelines & Traps', blurb: 'Rare third moves for Black and how to meet them.' },
+  { id: 'french', name: 'French Defence: Advance', blurb: '1.e4 e6 2.d4 d5 3.e5: when Black answers 1.e4 with 1...e6, White grabs space and cramps the black position.' },
 ]
 
 export const LINES = [
@@ -360,6 +361,101 @@ export const LINES = [
       Be7 8.d3 {Keeps e4 solid. cxd4 comes next.}
       Nf6 9.cxd4 {White has the full centre and a lead in development. Black's opening has not paid off.}`,
   },
+
+  // ─────────────────────── French Defence: Advance (as White) ───────────────────────
+  {
+    id: 'french-main',
+    group: 'french',
+    name: 'Main line: 5...Qb6 6.a3 c4',
+    sides: ['w'],
+    summary:
+      'Black attacks the d4 pawn with ...c5, ...Nc6 and ...Qb6, and White holds it with c3 and Nf3. After 6.a3 Black usually closes the queenside with ...c4, and White answers by opening the b-file with b4.',
+    moves: `1.e4
+      e6 {The French Defence. Black prepares ...d5 with a pawn ready to support it.}
+      2.d4 {Takes the whole centre while Black allows it.}
+      d5 {Black challenges e4 straight away.}
+      3.e5! {The Advance Variation. White grabs space and cramps Black: the g8 knight can no longer go to f6.}
+      c5 {The standard French counter: Black attacks d4, the base of White's pawn chain.}
+      4.c3 {Supports d4 with a pawn, so the chain d4-e5 stays intact.}
+      Nc6 {More pressure on d4.}
+      5.Nf3 {A third defender of d4. The knight also guards e5.}
+      Qb6 {The queen joins the attack on d4 and eyes the b2 pawn.}
+      6.a3! {Prepares b4 to gain queenside space and take the c5 square from Black.}
+      c4 {Black closes the queenside so that b4 can be met by taking en passant. The centre is now locked.}
+      7.Nbd2 {Develops the knight, ready to go to b3 or f1 later.}
+      Na5 {The knight covers b3.}
+      8.Rb1 {Prepares b4: the rook will stand on the b-file once it opens.}
+      Bd7 9.h4 {Grabs space on the kingside, where Black's pieces are cramped.}
+      O-O-O {Black castles long, away from White's kingside space.}
+      10.b4! {Opens the b-file towards Black's king.}
+      cxb3 {Black takes en passant.}
+      11.Nxb3 {Recapture. The rook on b1 now looks down the open b-file at Black's king. A rich, double-edged position.}`,
+  },
+  {
+    id: 'french-nh6',
+    group: 'french',
+    name: '6.a3 Nh6: the knight goes for f5',
+    sides: ['w'],
+    summary:
+      'Black brings the knight to f5 via h6 to add a fourth attacker to d4. White strikes first with b4, then takes the knight with the bishop. Black gets the bishop pair, White a healthier pawn structure.',
+    moves: `1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.a3
+      Nh6 {The knight heads for f5 to pile up on d4. It cannot go to f6 because of the e5 pawn.}
+      7.b4 {Attacks the c5 pawn and gains queenside space.}
+      cxd4 {Black opens the c-file before White can take on c5.}
+      8.Bxh6! {Removes the knight before it reaches f5. Black's kingside pawns are doubled.}
+      gxh6 9.cxd4 {Recapture: White's centre is restored.}
+      Bd7 {Black develops and prepares ...Rc8 on the open c-file.}
+      10.Be2 {Develops and gets ready to castle. Black has the bishop pair, White the better structure. Roughly balanced.}`,
+  },
+  {
+    id: 'french-bd7',
+    group: 'french',
+    name: '5...Bd7 6.Be2',
+    sides: ['w'],
+    summary:
+      'Black delays ...Qb6 and brings the g8 knight to f5 via e7 instead. White develops calmly, swaps on d4 and reroutes the queenside knight to c2 to keep d4 safe.',
+    moves: `1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3
+      Bd7 {Black develops first and keeps ...Qb6 in reserve.}
+      6.Be2 {A solid set-up: White castles quickly and keeps the centre.}
+      Nge7 {The knight heads for f5 via e7.}
+      7.Na3 {The knight heads for c2, where it protects d4 a second time.}
+      cxd4 8.cxd4 {Recapture with the pawn: White keeps the strong d4-e5 chain.}
+      Nf5 {Black piles up on d4.}
+      9.Nc2 {Now d4 is held by the queen, the f3 knight and the c2 knight.}
+      Be7 10.O-O {White's king is safe and the centre stands firm. Later, g4 can kick the f5 knight.}`,
+  },
+  {
+    id: 'french-qb6',
+    group: 'french',
+    name: '4...Qb6 5.Nf3 Bd7: the bishop swap',
+    sides: ['w'],
+    summary:
+      'Black brings the queen out early and plans ...Bb5 to trade the light-squared bishops: Black\'s bishop is hemmed in by its own pawns on e6 and d5. White lets the swap happen and wins time against the queen.',
+    moves: `1.e4 e6 2.d4 d5 3.e5 c5 4.c3
+      Qb6 {Black brings the queen out at once, before ...Nc6.}
+      5.Nf3 {Defends d4 again and develops.}
+      Bd7 {Black wants ...Bb5 to trade off the bad light-squared bishop.}
+      6.Be2 {Develops and gets ready to castle.}
+      Bb5 7.Bxb5+ {Take on b5 with check: Black has to recapture with the queen.}
+      Qxb5 8.Na3 {Develops with tempo: the knight hits the queen.}
+      Qd7 9.Nc2 {The knight lands on c2, where it supports d4.}
+      Nc6 10.O-O {White has castled and the centre holds. Black has spent many moves with the queen.}`,
+  },
+  {
+    id: 'french-b6',
+    group: 'french',
+    name: '3...b6: swapping the bad bishop',
+    sides: ['w'],
+    summary:
+      'Black plays ...b6 and ...Ba6 to trade off the light-squared bishop, the problem piece in the French. White allows the trade and uses the time to grab space on the kingside.',
+    moves: `1.e4 e6 2.d4 d5 3.e5
+      b6 {Black prepares ...Ba6 to trade the bishop that is stuck behind the e6 and d5 pawns.}
+      4.c3 {Keeps the centre solid: d4 is supported for good.}
+      Qd7 {Prepares ...Ba6 by covering the a4 square.}
+      5.Nf3 {Develops and protects d4 and e5.}
+      Ba6 6.Bxa6 {Swap the bishops. Black gets the trade, but it costs time.}
+      Nxa6 7.h4 {White uses the time to grab kingside space with h4 and h5. Black's king will find no comfortable home.}`,
+  },
 ]
 
 // Names for key positions, keyed by the moves from the start.
@@ -391,6 +487,13 @@ export const POSITION_NAMES = {
   'e4 e5 Nf3 Nc6 Bc4 Be7': 'Hungarian Defence',
   'e4 e5 Nf3 Nc6 Bc4 d6': 'Paris Defence',
   'e4 e5 Nf3 Nc6 Bc4 Nd4': 'Blackburne Shilling Gambit',
+  'e4 e6': 'French Defence',
+  'e4 e6 d4 d5 e5': 'French: Advance Variation',
+  'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4': 'French Advance: 6...c4',
+  'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6': 'French Advance: 6...Nh6',
+  'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7': 'French Advance: 5...Bd7',
+  'e4 e6 d4 d5 e5 c5 c3 Qb6': 'French Advance: 4...Qb6',
+  'e4 e6 d4 d5 e5 b6': 'French Advance: 3...b6',
 }
 
 // Extra explanations, keyed by line id and ply number (1 = White's first move).

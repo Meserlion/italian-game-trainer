@@ -2,6 +2,7 @@
 
 Learn the Italian Game (**1.e4 e5 2.Nf3 Nc6 3.Bc4**) from **both sides of the board**.
 Play as White against Black's main defences, or as Black against White's main attacks.
+And because many players answer 1.e4 with 1...e6, White also gets a French Advance repertoire (**1.e4 e6 2.d4 d5 3.e5**).
 The trainer plays the other side and checks your moves against a curated repertoire.
 
 **Try it: https://meserlion.github.io/italian-game-trainer/**
@@ -27,8 +28,9 @@ The trainer plays the other side and checks your moves against a curated reperto
 | Two Knights traps | Fried Liver, Traxler (5.Bxf7+) | White |
 | Two Knights | Fork trick against 4.Nc3 | Black |
 | Sidelines | Hungarian 3...Be7, Paris 3...d6, Blackburne Shilling (trap and refutation) | White / Black |
+| French Advance | 5...Qb6 6.a3 c4, 6...Nh6, 5...Bd7, 4...Qb6 with ...Bb5, 3...b6 | White |
 
-18 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
+23 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
 
 ## Running it
 

@@ -5,7 +5,7 @@ import { LEVEL_NAMES, describeDue } from '../lib/progress.js'
 import { sounds, moveSound } from '../ui/sound.js'
 
 const OPPONENT_DELAY = 550
-const INTRO_PLIES = 5 // 1.e4 e5 2.Nf3 Nc6 3.Bc4
+const INTRO_PLIES = 5 // 1.e4 e5 2.Nf3 Nc6 3.Bc4, or 1.e4 e6 2.d4 d5 3.e5
 const SKIP_KEY = 'italian-trainer.skipIntro'
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -235,7 +235,7 @@ export class DrillMode {
             <option value="" ${this.fixedId ? '' : 'selected'}>Smart queue: reviews, then new lines</option>
             ${options}
           </select>
-          <label class="check"><input type="checkbox" data-ref="skip" ${this.skipIntro ? 'checked' : ''}> Start after 3.Bc4</label>
+          <label class="check"><input type="checkbox" data-ref="skip" ${this.skipIntro ? 'checked' : ''}> Skip the first three moves</label>
         </div>
         ${this.blind && !this.finished
           ? `<p class="eyebrow group-tag">Review</p>
