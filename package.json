@@ -8,10 +8,8 @@
     "build": "node scripts/copy-assets.mjs && vite build",
     "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
+  "description": "Learn the Italian Game chess opening from both sides",
   "dependencies": {
     "chess.js": "^1.4.0",
     "cm-chessboard": "^8.15.8"

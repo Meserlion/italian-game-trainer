@@ -1,0 +1,69 @@
+# Italian Game Trainer
+
+Learn the Italian Game (**1.e4 e5 2.Nf3 Nc6 3.Bc4**) from **both sides of the board**.
+Play as White against Black's main defences, or as Black against White's main attacks.
+The trainer plays the other side and checks your moves against a curated repertoire.
+
+## Features
+
+- **Learn**: step through each line move by move. Every move you play comes with a short explanation of the idea behind it.
+- **Drill**: the trainer plays your opponent and you find your repertoire moves. Wrong moves are flagged, and a hint shows the piece and then the move. You can start drills after 3.Bc4 to skip the moves you already know.
+- **Spaced repetition**: lines you play cleanly come back less often (1, 3, 7, 16, then 35 days). Lines you get wrong come back sooner. The smart queue always picks the weakest due line.
+- **Explore**: browse the whole repertoire tree from either side, see every book move, and jump from any position to the lines that pass through it.
+- **Progress**: mastery per line, review dates, accuracy and a daily streak, kept separately for White and Black.
+- Keyboard shortcuts (press `?`), sound effects, works on phones.
+
+## Repertoire
+
+| Family | Lines | Train as |
+| --- | --- | --- |
+| Giuoco Piano | Main line 5.d4 with 7.Bd2, Moller Attack 7.Nc3, 6.e5 advance, Giuoco Pianissimo 5.d3 | both |
+| Evans Gambit | Lasker Defence, 6...exd4 with 10.Ba3, declined with 4...Bb6 5.a4 | both / White |
+| Two Knights | 4.Ng5 d5 5.exd5 Na5 (6.Bb5+ and 6.d3), quiet 4.d3 | both |
+| Two Knights traps | Fried Liver, Traxler (5.Bxf7+) | White |
+| Two Knights | Fork trick against 4.Nc3 | Black |
+| Sidelines | Hungarian 3...Be7, Paris 3...d6, Blackburne Shilling (trap and refutation) | White / Black |
+
+17 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
+
+## Running it
+
+```bash
+npm install
+npm run dev      # http://localhost:5199
+npm test         # checks every line is legal and explained
+npm run build    # static site in dist/
+```
+
+The build is a static site with relative paths, so `dist/` can be hosted anywhere (GitHub Pages, Netlify, a USB stick).
+
+## Adding a line
+
+Lines live in [`src/data/repertoire.js`](src/data/repertoire.js), written in light PGN with `{comments}`:
+
+```js
+{
+  id: 'my-line',
+  group: 'giuoco',
+  name: 'My new line',
+  sides: ['w', 'b'],
+  summary: 'What the line is about, in two sentences.',
+  moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 {Prepares d4.} Nf6 ...`,
+}
+```
+
+Comments on shared moves only need to be written once. The test suite fails if a move is illegal, if a line is fully contained in another, or if a move the trainee plays has no explanation (the `NOTES` table can supply those by ply number).
+
+## Tech
+
+Vanilla JavaScript with [Vite](https://vitejs.dev/), [chess.js](https://github.com/jhlywa/chess.js) for the rules and [cm-chessboard](https://github.com/shaack/cm-chessboard) for the board. Progress is stored in `localStorage`; there is no backend.
+
+## Credits
+
+- Board: cm-chessboard by Stefan Haack (MIT)
+- Chess rules: chess.js by Jeff Hlywa (BSD-2-Clause)
+- Pieces: Wikimedia chess set by Colin M.L. Burnett, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+## License
+
+Code: MIT. See [LICENSE](LICENSE).
