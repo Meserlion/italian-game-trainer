@@ -12,7 +12,7 @@ The trainer plays the other side and checks your moves against a curated reperto
 
 - **Learn**: step through each line move by move. Every move you play comes with a short explanation of the idea behind it.
 - **Drill**: the trainer plays your opponent and you find your repertoire moves. Wrong moves are flagged, and a hint shows the piece and then the move. You can start drills after 3.Bc4 to skip the moves you already know.
-- **Spaced repetition**: lines you play cleanly come back less often (1, 3, 7, 16, then 35 days). Lines you get wrong come back sooner. The smart queue always picks the weakest due line.
+- **Spaced repetition**: lines you play cleanly come back less often (1, 3, 7, 16, then 35 days). Lines you get wrong come back sooner. The smart queue serves due reviews first (weakest first), then new lines. Practising a line before it is due is fine, but only reviews on time raise its level.
 - **Explore**: browse the whole repertoire tree from either side, see every book move, and jump from any position to the lines that pass through it.
 - **Progress**: mastery per line, review dates, accuracy and a daily streak, kept separately for White and Black.
 - Keyboard shortcuts (press `?`), sound effects, works on phones.
@@ -58,6 +58,8 @@ Lines live in [`src/data/repertoire.js`](src/data/repertoire.js), written in lig
 ```
 
 Comments on shared moves only need to be written once. The test suite fails if a move is illegal, if a line is fully contained in another, or if a move the trainee plays has no explanation (the `NOTES` table can supply those by ply number).
+
+`npm run engine-check -- my-line` then compares each move the trainee plays with the Lichess cloud engine and lists any that lose 0.4 pawns or more. The current repertoire passes, apart from deliberate choices: the Evans Gambit itself, declining it with 4...Bb6, and the Blackburne Shilling trap.
 
 ## Tech
 

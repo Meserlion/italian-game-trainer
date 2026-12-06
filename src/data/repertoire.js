@@ -186,7 +186,13 @@ export const LINES = [
       a6 {Gives the bishop a7 as a retreat.}
       6.Nc3 Nf6 7.Nd5 {Hits the b6 bishop and f6 knight.}
       Nxd5 8.exd5 Nd4 {The knight jumps to an active square.}
-      9.a5 Ba7 10.d3 d6 {Balanced: White has queenside space, Black has the active knight on d4.}`,
+      9.a5 Ba7 10.d6! {The pawn lunges forward and attacks c7. Taking it with 10...cxd6 leaves Black with a weak d-pawn.}
+      O-O {Black ignores the pawn and castles.}
+      11.O-O {White castles too. The d6 pawn cramps Black's queenside.}
+      Qf6 {The queen joins the attack on f2 and the f3 knight.}
+      12.Nxd4 {Removes Black's best piece.}
+      Bxd4 {Recapture. The bishop looks strong on d4, but it can be kicked.}
+      13.c3 {Kicks the bishop and prepares d4. White keeps a small edge thanks to the d6 pawn and queenside space.}`,
   },
 
   // ─────────────────────────── Two Knights Defence ───────────────────────────
@@ -223,7 +229,9 @@ export const LINES = [
       h6 {Kicks the knight with tempo.}
       7.Nf3 e4 {Kicks the knight again.}
       8.Qe2 {Pins the e4 pawn.}
-      Nxc4 9.dxc4 Be7 {Black has the bishop pair and active pieces for the pawn.}`,
+      Nxc4 9.dxc4 Bc5 {Develops towards f2 and gets ready to castle. Black has the bishop pair and quick development for the pawn.}
+      10.h3 {Stops ...Bg4, which would add a second attacker to the f3 knight.}
+      O-O {With the king off the e-file the e4 pawn is no longer pinned, so ...exf3 is a real threat and the knight has to move again.}`,
   },
   {
     id: 'twoknights-friedliver',
@@ -239,8 +247,13 @@ export const LINES = [
       Ke6 {Forced to defend the knight.}
       8.Nc3 {Piles up on the pinned knight.}
       Ncb4 {Black defends d5 and threatens Nxc2+.}
-      9.Qe4 {Pins the e5 pawn and hits d5 again.}
-      c6 10.a3 Na6 11.d4 {Opens lines towards the king in the centre. White has a crushing attack.}`,
+      9.O-O! {Castle and ignore the threat: 9...Nxc2? 10.Bxd5+ leaves White winning.}
+      c6 {Black props up the d5 knight.}
+      10.d4! {Opens the centre while the black king is still stuck on e6.}
+      Qf6 {Black defends e5 and tries to cover the king.}
+      11.Qe2 {The queen steps onto the e-file, lining up against e5 and the king.}
+      Ke7 {The king steps away from the e-file pin.}
+      12.Ne4 {Hits the queen and joins the attack. White has a pawn and a lasting attack for the piece, and the black king never finds a safe home.}`,
   },
   {
     id: 'twoknights-traxler',
@@ -336,13 +349,16 @@ export const LINES = [
     name: 'Blackburne Shilling: the refutation',
     sides: ['w'],
     summary:
-      'Against 3...Nd4 do not take on e5. Trade the knight and open the centre with c3; White gets a strong position.',
+      'Against 3...Nd4 do not take on e5. Trade the knight, castle, and only then attack the d4 pawn with c3. White gets a strong centre and a lead in development.',
     moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4?!
       4.Nxd4! {Trade off the annoying knight.}
-      exd4 5.c3 {Attacks the d4 pawn right away.}
-      Nf6 6.e5 {Kicks the knight before taking on d4.}
-      d5 7.Bb3 {The bishop retreats, keeping its aim at f7.}
-      Ne4 8.cxd4 {White has a strong centre and the better position.}`,
+      exd4 5.O-O! {Castle first. The d4 pawn is not going anywhere, and White wants Re1 before opening the centre.}
+      c6 {Prepares ...d5 to blunt the c4 bishop.}
+      6.Re1 {The rook backs up e4, so ...d5 can be met calmly.}
+      d6 {Black settles for a solid set-up.}
+      7.c3 {Now the pawn break: White opens the c-file and goes after the d4 pawn.}
+      Be7 8.d3 {Keeps e4 solid. cxd4 comes next.}
+      Nf6 9.cxd4 {White has the full centre and a lead in development. Black's opening has not paid off.}`,
   },
 ]
 
@@ -418,7 +434,6 @@ export const NOTES = {
     15: 'Recapture, gaining space in the centre.',
     17: 'Chase the bishop to a7, where it is less active.',
     18: 'The bishop keeps its long diagonal towards f2.',
-    19: 'Opens the c1 bishop and supports the centre. White can challenge the d4 knight later with c3 or Nxd4.',
   },
   'twoknights-main': {
     9: 'Take the pawn: anything else lets Black seize the centre.',
@@ -433,9 +448,6 @@ export const NOTES = {
     13: 'The knight has to step back.',
     16: 'Black takes the bishop pair: the knight has done its job.',
     17: 'Recapture. White\'s doubled c-pawns control d5 and b5.',
-  },
-  'twoknights-friedliver': {
-    19: 'Stop ...Nxc2+ for good by driving the knight back.',
   },
   'twoknights-traxler': {
     13: 'Castle and keep the extra pawn safely.',
