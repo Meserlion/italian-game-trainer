@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Chess } from 'chess.js'
-import { LINES, GROUPS, POSITION_NAMES } from '../src/data/repertoire.js'
+import { LINES, GROUPS, POSITION_NAMES, NOTES } from '../src/data/repertoire.js'
 import { buildRepertoire, parseMoves, fenKey, openingName, formatSans } from '../src/lib/tree.js'
 
 describe('parseMoves', () => {
@@ -55,6 +55,14 @@ describe('repertoire', () => {
           if (p.color === side && i >= 4) expect(p.comment, `${line.id} ply ${i + 1} ${p.san}`).not.toBe('')
         })
       }
+    }
+  })
+
+  it('notes refer to real lines and plies', () => {
+    for (const [id, notes] of Object.entries(NOTES)) {
+      const line = rep.byId.get(id)
+      expect(line, id).toBeTruthy()
+      for (const ply of Object.keys(notes)) expect(Number(ply), `${id} ${ply}`).toBeLessThanOrEqual(line.plies.length)
     }
   })
 

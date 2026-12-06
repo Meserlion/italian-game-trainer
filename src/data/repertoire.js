@@ -72,7 +72,7 @@ export const LINES = [
       14.Qe2 {White keeps the attack going and pins along the e-file.}
       hxg5 15.Re1 {Doubling on the e-file against the e7 knight.}
       Be6 {Black blocks with the bishop.}
-      16.dxe6 f6 {The dust settles: material is roughly equal and Black's king walks to safety via f7 or d7. Theory considers it balanced.}`,
+      16.dxe6 f6 {The dust settles. Black has extra material but an exposed king; with accurate play theory considers the chances balanced.}`,
   },
   {
     id: 'giuoco-e5',
@@ -360,7 +360,7 @@ export const NOTES = {
     22: 'Black also castles; both kings are safe and the fight is about the d4 pawn.',
   },
   'giuoco-moller': {
-    24: 'Trade the bishop: it was the only defender of the dark squares, but leaving it lets White take on f6 or e7 later.',
+    24: 'Trade bishops. Leaving it would let White take on f6 and wreck the pawns in front of the black king.',
     28: 'Take the knight. White gets an open h-file for the queen, but has given up a lot of material.',
     31: 'White wins the bishop back and the e6 pawn digs into Black\'s position.',
   },
@@ -392,7 +392,7 @@ export const NOTES = {
     15: 'Recapture, gaining space in the centre.',
     17: 'Chase the bishop to a7, where it is less active.',
     18: 'The bishop keeps its long diagonal towards f2.',
-    19: 'Open the c1 bishop and stop ...Nxf3 doubling ideas from hurting.',
+    19: 'Opens the c1 bishop and supports the centre. White can challenge the d4 knight later with c3 or Nxd4.',
   },
   'twoknights-main': {
     9: 'Take the pawn: anything else lets Black seize the centre.',
