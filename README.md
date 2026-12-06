@@ -38,6 +38,7 @@ npm run dev      # http://localhost:5199
 npm test         # checks every line is legal and explained
 npm run build    # static site in dist/
 npm run deploy   # build and publish to GitHub Pages (gh-pages branch)
+npm run engine-check   # compare every trainee move with Lichess cloud evals
 ```
 
 The build is a static site with relative paths, so `dist/` can be hosted anywhere (GitHub Pages, Netlify, a USB stick).
