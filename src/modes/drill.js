@@ -239,6 +239,7 @@ export class DrillMode {
         <p>${clean ? 'No mistakes.' : `${this.mistakes} move${this.mistakes > 1 ? 's' : ''} needed help.`}
            Mastery: <strong>${LEVEL_NAMES[after.level]}</strong> ${up ? '▲' : down ? '▼' : ''}
            · next review ${describeDue(after.due)}.</p>
+        ${this.reviewHtml()}
         <div class="result-actions">
           <button class="btn" data-act="study">Study in Learn</button>
           <button class="btn" data-act="retry">↻ Retry</button>
@@ -246,6 +247,20 @@ export class DrillMode {
         </div>
       </div>
     </div>`
+  }
+
+  /** The moves that needed help, with their explanations, to read before moving on. */
+  reviewHtml() {
+    if (!this.flagged.size) return ''
+    const items = [...this.flagged]
+      .sort((a, b) => a - b)
+      .map((i) => {
+        const p = this.line.plies[i]
+        const num = `${Math.floor(i / 2) + 1}${p.color === 'w' ? '.' : '...'}`
+        return `<li><strong>${num}${figurine(p.san)}</strong> ${esc(p.comment)}</li>`
+      })
+      .join('')
+    return `<div class="review"><p class="eyebrow">Remember</p><ul>${items}</ul></div>`
   }
 
   act(a) {
