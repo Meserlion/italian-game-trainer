@@ -47,8 +47,25 @@ export class Progress {
       last: this.now(),
     }
     this.data[`${side}:${lineId}`] = after
+    const days = (this.data._days ||= {})
+    const today = dayKey(this.now())
+    days[today] = (days[today] || 0) + 1
     this.save()
     return { before, after }
+  }
+
+  /** Practice streak in days (today counts once you have finished a line) and lines done today. */
+  activity() {
+    const days = this.data._days || {}
+    const today = this.now()
+    let streak = 0
+    // A streak survives until the end of the day after the last practice.
+    let t = days[dayKey(today)] ? today : today - DAY
+    while (days[dayKey(t)]) {
+      streak++
+      t -= DAY
+    }
+    return { streak, today: days[dayKey(today)] || 0 }
   }
 
   /** The line to drill next: due lines first, weakest first, then the soonest due. */
@@ -87,4 +104,10 @@ export function describeDue(due, now = Date.now()) {
   if (days <= 0) return 'later today'
   if (days === 1) return 'tomorrow'
   return `in ${days} days`
+}
+
+/** Local calendar day as YYYY-MM-DD. */
+export function dayKey(t) {
+  const d = new Date(t)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }

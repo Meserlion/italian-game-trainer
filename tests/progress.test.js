@@ -69,3 +69,27 @@ describe('Progress', () => {
     expect(describeDue(3 * DAY, 0)).toBe('in 3 days')
   })
 })
+
+describe('activity', () => {
+  it('counts a streak of consecutive days', () => {
+    const noon = new Date(2026, 11, 1, 12).getTime()
+    let now = noon
+    const p = new Progress(memoryStorage(), () => now)
+    expect(p.activity()).toEqual({ streak: 0, today: 0 })
+    p.record('w', 'a', 0)
+    p.record('w', 'b', 0)
+    expect(p.activity()).toEqual({ streak: 1, today: 2 })
+    now += DAY
+    expect(p.activity().streak).toBe(1) // yesterday still counts until today ends
+    p.record('w', 'a', 0)
+    expect(p.activity()).toEqual({ streak: 2, today: 1 })
+    now += 2 * DAY
+    expect(p.activity().streak).toBe(0)
+  })
+
+  it('daily log does not show up as a line', () => {
+    const p = new Progress(memoryStorage(), () => 0)
+    p.record('w', 'a', 0)
+    expect(p.summary('w', lines).started).toBe(1)
+  })
+})

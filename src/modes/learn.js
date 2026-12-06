@@ -34,6 +34,19 @@ export class LearnMode {
     const groups = app.rep.groups
       .map((g) => ({ g, lines: lines.filter((l) => l.group === g.id) }))
       .filter((x) => x.lines.length)
+    const sum = app.progress.summary(app.side, lines)
+    const { streak } = app.progress.activity()
+    const first = lines[0]
+    const banner = sum.started
+      ? `<div class="banner">
+          <div><b>${sum.due ? `${sum.due} line${sum.due > 1 ? 's' : ''} due for review` : 'All caught up'}</b>
+          <span>${streak ? `🔥 ${streak}-day streak · ` : ''}${sum.mastered}/${sum.total} lines strong</span></div>
+          <button class="btn primary" data-act="drill">${sum.due ? 'Review now' : 'Drill anyway'}</button>
+        </div>`
+      : `<div class="banner">
+          <div><b>New here?</b><span>Start with the ${esc(first.name.split(':')[0])} of the ${esc(app.rep.groups.find((g) => g.id === first.group).name)}.</span></div>
+          <button class="btn primary" data-act="first">Start learning</button>
+        </div>`
     app.panel.innerHTML = `
       <div class="panel-head">
         <p class="eyebrow">Learn · as ${sideName(app.side)}</p>
@@ -44,6 +57,7 @@ export class LearnMode {
             : 'You play Black: learn how to meet each of White\'s tries.'
         }</p>
       </div>
+      ${banner}
       <ol class="how">
         <li><b>Learn</b><span>Step through a line and read why each move is played.</span></li>
         <li><b>Drill</b><span>The trainer plays the other side. You find your moves.</span></li>
@@ -69,6 +83,8 @@ export class LearnMode {
         </section>`,
         )
         .join('')}`
+    app.panel.querySelector('[data-act=drill]')?.addEventListener('click', () => app.go('drill'))
+    app.panel.querySelector('[data-act=first]')?.addEventListener('click', () => this.openLine(first.id))
     $$('.line-item', app.panel).forEach((b) => b.addEventListener('click', () => this.openLine(b.dataset.line)))
   }
 

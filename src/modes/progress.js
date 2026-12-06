@@ -24,6 +24,7 @@ export class ProgressMode {
     const { app } = this
     const lines = linesForSide(app.side)
     const s = app.progress.summary(app.side, lines)
+    const act = app.progress.activity()
     const pct = Math.round((lines.reduce((a, l) => a + app.progress.get(app.side, l.id).level, 0) / (lines.length * 5)) * 100)
     app.panel.innerHTML = `
       <div class="panel-head">
@@ -32,6 +33,7 @@ export class ProgressMode {
       </div>
       <div class="stats">
         <div class="stat"><b>${pct}%</b><span>overall mastery</span></div>
+        <div class="stat"><b>${act.streak}${act.streak ? ' 🔥' : ''}</b><span>day streak</span></div>
         <div class="stat"><b>${s.mastered}/${s.total}</b><span>lines strong</span></div>
         <div class="stat"><b>${s.due}</b><span>due for review</span></div>
       </div>
