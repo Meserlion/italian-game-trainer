@@ -1,0 +1,442 @@
+// Italian Game repertoire.
+//
+// Each line is written in light PGN: move numbers are optional, and a {comment}
+// belongs to the move just before it. Comments on shared moves only need to be
+// written once: the tree carries them to every line that passes through.
+//
+// `sides` says which colour can train the line. 'w' means White plays the
+// repertoire moves and the app plays Black, 'b' the reverse. A line where one
+// side blunders (the Fried Liver, the Shilling trap) is only trained by the
+// side that profits.
+
+export const GROUPS = [
+  { id: 'giuoco', name: 'Giuoco Piano', blurb: '3...Bc5 4.c3: the classical fight for the centre.' },
+  { id: 'evans', name: 'Evans Gambit', blurb: '3...Bc5 4.b4: a pawn for time and a big centre.' },
+  { id: 'twoknights', name: 'Two Knights Defence', blurb: '3...Nf6: Black counter-attacks e4.' },
+  { id: 'sidelines', name: 'Sidelines & Traps', blurb: 'Rare third moves for Black and how to meet them.' },
+]
+
+export const LINES = [
+  // ───────────────────────────── Giuoco Piano ─────────────────────────────
+  {
+    id: 'giuoco-main',
+    group: 'giuoco',
+    name: 'Main line: 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2',
+    sides: ['w', 'b'],
+    summary:
+      'White builds the ideal pawn centre with c3 and d4. Black breaks it up with ...exd4, checks on b4 and strikes back with ...d5. The result is an open, balanced position where White has an isolated d-pawn and active pieces.',
+    moves: `1.e4 {The king's pawn opens lines for the queen and the light-squared bishop and grabs the centre.}
+      e5 {Black claims an equal share of the centre.}
+      2.Nf3 {Develops with tempo: the knight attacks e5.}
+      Nc6 {The most natural defence of e5, developing a piece.}
+      3.Bc4 {The Italian bishop. It aims at f7, the weakest square in Black's camp, defended only by the king.}
+      Bc5 {The Giuoco Piano ("quiet game"). Black mirrors White and aims at f2.}
+      4.c3 {Prepares d4 to build a big pawn centre. It also gives the queen b3 and the bishop a retreat to c2.}
+      Nf6 {Counter-attacks e4 straight away. If White pushes d4 now, Black is ready.}
+      5.d4 {White strikes in the centre while the e4 pawn is under fire.}
+      exd4 {Black must release the tension: 5...Bb6? 6.dxe5 wins space and the e5 pawn with tempo.}
+      6.cxd4 {White now owns the ideal centre with pawns on d4 and e4.}
+      Bb4+ {The bishop is attacked, so it gives check on its way out.}
+      7.Bd2 {The solid answer: White offers to trade bishops. 7.Nc3 leads to the sharp Moller Attack.}
+      Bxd2+ {Black trades, removing a defender of the centre.}
+      8.Nbxd2 {Recapturing with the knight keeps d4 defended and develops.}
+      d5! {The key freeing move. Black attacks the centre before White can play e5.}
+      9.exd5 Nxd5 {Both sides have traded the e-pawn. White is left with an isolated d-pawn but more space.}
+      10.Qb3 {Pressures d5 and b7 and lines up against f7 with the bishop.}
+      Nce7 {Defends the d5 knight a second time without allowing a pin.}
+      11.O-O O-O
+      12.Rfe1 {The rook takes the half-open e-file and eyes the e7 knight.}
+      c6 {Black secures d5 for good. The position is balanced: White has activity, Black targets the isolated d4 pawn.}`,
+  },
+  {
+    id: 'giuoco-moller',
+    group: 'giuoco',
+    name: 'Moller Attack: 7.Nc3 Nxe4 8.O-O',
+    sides: ['w', 'b'],
+    summary:
+      'White sacrifices the e4 and c3 pawns for a lead in development and an attack down the e-file. Black has to know the exact path to safety: ...Bxc3, ...Bf6, ...Ne7 and the key resource ...h6!',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+
+      7.Nc3 {The aggressive gambit. White lets Black take on e4.}
+      Nxe4 {Black accepts. Refusing with 7...d5 is also playable.}
+      8.O-O {White castles into the attack, ignoring the pinned knight on c3.}
+      Bxc3 {Black removes the knight, but this opens the long diagonal.}
+      9.d5 {The point: White gains space and attacks c6 instead of recapturing.}
+      Bf6 {The bishop retreats to a safe square, guarding g7.}
+      10.Re1 {Pins the e4 knight to the e-file.}
+      Ne7 {The c6 knight steps away from the d-pawn and blocks the e-file.}
+      11.Rxe4 {White wins the piece back.}
+      d6 {Black prepares to castle and frees the c8 bishop.}
+      12.Bg5 {Trades off the defender of the dark squares around Black's king.}
+      Bxg5 13.Nxg5 {Now the threat is Nxh7 or Qh5 with a crushing attack.}
+      h6! {The only good move. 13...O-O? runs into 14.Nxh7!. With ...h6 Black kicks the knight first.}
+      14.Qe2 {White keeps the attack going and pins along the e-file.}
+      hxg5 15.Re1 {Doubling on the e-file against the e7 knight.}
+      Be6 {Black blocks with the bishop.}
+      16.dxe6 f6 {The dust settles: material is roughly equal and Black's king walks to safety via f7 or d7. Theory considers it balanced.}`,
+  },
+  {
+    id: 'giuoco-e5',
+    group: 'giuoco',
+    name: '6.e5: the advance',
+    sides: ['w', 'b'],
+    summary:
+      'Instead of recapturing on d4, White kicks the f6 knight with e5. Black answers in the centre with ...d5!, lands the knight on e4, and trades off the dark-squared bishops.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4
+      6.e5 {Gains space and attacks the knight.}
+      d5! {Counter-attacks the c4 bishop. The knight will go to e4, supported by the d5 pawn.}
+      7.Bb5 {Pins the c6 knight and keeps pressure on d4's defender.}
+      Ne4 {A strong outpost in the middle of the board.}
+      8.cxd4 Bb4+ {Again the bishop checks on the way out.}
+      9.Bd2 Nxd2 {Black trades off White's good bishop.}
+      10.Nbxd2 O-O {Black is solid and can attack the c-file and d4. Equal.}`,
+  },
+  {
+    id: 'giuoco-pianissimo',
+    group: 'giuoco',
+    name: 'Giuoco Pianissimo: 5.d3',
+    sides: ['w', 'b'],
+    summary:
+      'The modern, slow approach played at the top level. White keeps the centre closed, expands on the queenside with a4 and b4 and prepares d4 later. Plans matter more than concrete moves here.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6
+      5.d3 {The "very quiet game". White protects e4 and keeps all options open.}
+      d6 {Black mirrors, solidifying e5.}
+      6.O-O a6 {Gives the bishop a retreat on a7, so b4-b5 will not trap or harass it.}
+      7.a4 {Gains space on the queenside and stops ...b5.}
+      Ba7 {The bishop steps back early so it cannot be hit by b4 or d4.}
+      8.Re1 {Supports e4 and prepares the d4 break.}
+      O-O 9.h3 {Stops ...Bg4, a pin on the f3 knight.}
+      h6 {Black does the same against Bg5.}
+      10.Nbd2 {The knight heads for f1 and g3, a typical manoeuvre in slow Italians.}
+      Re8 11.b4 {Expands on the queenside.}
+      Be6 {Black challenges the c4 bishop.}
+      12.Bxe6 Rxe6 {A rich middlegame with chances for both sides.}`,
+  },
+
+  // ───────────────────────────── Evans Gambit ─────────────────────────────
+  {
+    id: 'evans-lasker',
+    group: 'evans',
+    name: 'Accepted: Lasker Defence 6...d6 7.O-O Bb6',
+    sides: ['w', 'b'],
+    summary:
+      'The safest way for Black to meet the Evans: give the pawn back and head for an endgame where White has little attack left. White still gets a comfortable game.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5
+      4.b4 {The Evans Gambit. White gives a pawn to gain time for c3 and d4.}
+      Bxb4 {Accepting is the principled answer.}
+      5.c3 {Hits the bishop with tempo and prepares d4.}
+      Ba5 {The bishop keeps an eye on c3 and the e1-a5 diagonal.}
+      6.d4 {White builds the centre at once.}
+      d6 {The Lasker Defence: Black holds e5 rather than grabbing more pawns.}
+      7.O-O Bb6 {The bishop retreats to safety, aiming at d4 and f2.}
+      8.dxe5 dxe5 9.Qxd8+ {White trades queens; the attack is over, but White's activity remains.}
+      Nxd8 10.Nxe5 {White wins back the pawn.}
+      Be6 {Trades off White's strong bishop. The endgame is close to equal.}`,
+  },
+  {
+    id: 'evans-accepted-exd4',
+    group: 'evans',
+    name: 'Accepted: 6...exd4 7.O-O Nge7',
+    sides: ['w'],
+    summary:
+      'When Black takes a second pawn, White gets a huge lead in development. Ba3 stops Black from castling and the king stays in the centre.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4
+      exd4 {Greedy. Black grabs another pawn and opens lines in the centre.}
+      7.O-O {Castle first: the king is safe and the rook is ready for e1.}
+      Nge7 {Defends against ideas on f7 and prepares ...d5.}
+      8.cxd4 d5 {Black returns material to catch up in development.}
+      9.exd5 Nxd5
+      10.Ba3 {The key move: the bishop controls f8 and Black cannot castle.}
+      Be6 {Black develops, but the king is stuck in the centre. White has more than enough for the pawn.}`,
+  },
+  {
+    id: 'evans-declined',
+    group: 'evans',
+    name: 'Declined: 4...Bb6 5.a4',
+    sides: ['w', 'b'],
+    summary:
+      'Black keeps the bishop and refuses the pawn. White uses the b4 pawn to gain queenside space with a4-a5 and tries to make the bishop uncomfortable.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4
+      Bb6 {Declining: solid and avoids White's prepared attack.}
+      5.a4 {Threatens a5, trapping or chasing the bishop.}
+      a6 {Gives the bishop a7 as a retreat.}
+      6.Nc3 Nf6 7.Nd5 {Hits the b6 bishop and f6 knight.}
+      Nxd5 8.exd5 Nd4 {The knight jumps to an active square.}
+      9.a5 Ba7 10.d3 d6 {Balanced: White has queenside space, Black has the active knight on d4.}`,
+  },
+
+  // ─────────────────────────── Two Knights Defence ───────────────────────────
+  {
+    id: 'twoknights-main',
+    group: 'twoknights',
+    name: '4.Ng5 d5 5.exd5 Na5: main line',
+    sides: ['w', 'b'],
+    summary:
+      'White attacks f7 with Ng5. Black gives up a pawn to gain time and chase White\'s pieces. A classic gambit line where Black gets real activity for the pawn.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4
+      Nf6 {The Two Knights Defence. Black counter-attacks e4 instead of copying White.}
+      4.Ng5 {Goes straight for f7, attacked by both knight and bishop.}
+      d5! {Blocks the bishop's diagonal. Black is ready to give a pawn for activity.}
+      5.exd5 Na5! {The best move: the knight attacks the c4 bishop. 5...Nxd5? allows the Fried Liver attack.}
+      6.Bb5+ {The bishop checks with tempo before retreating.}
+      c6 7.dxc6 bxc6 {Black has given a pawn but has strong central pawns and open lines.}
+      8.Be2 {The bishop retreats to safety.}
+      h6 {Kicks the g5 knight.}
+      9.Nf3 e4 {Chases the knight again, gaining space with tempo.}
+      10.Ne5 Bd6 {Develops and attacks the e5 knight.}
+      11.d4 exd3 {En passant capture, opening the position.}
+      12.Nxd3 Qc7 {Black has a big lead in development for the pawn. Dynamic balance.}`,
+  },
+  {
+    id: 'twoknights-morphy',
+    group: 'twoknights',
+    name: '4.Ng5 d5 5.exd5 Na5 6.d3',
+    sides: ['w', 'b'],
+    summary:
+      'White keeps the extra pawn and defends c4 with the d-pawn instead of checking on b5. Black chases the knight and gives up the knight for the bishop to get the bishop pair.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5
+      6.d3 {Protects the bishop and keeps the d5 pawn.}
+      h6 {Kicks the knight with tempo.}
+      7.Nf3 e4 {Kicks the knight again.}
+      8.Qe2 {Pins the e4 pawn.}
+      Nxc4 9.dxc4 Be7 {Black has the bishop pair and active pieces for the pawn.}`,
+  },
+  {
+    id: 'twoknights-friedliver',
+    group: 'twoknights',
+    name: 'Fried Liver: 5...Nxd5? 6.Nxf7!',
+    sides: ['w'],
+    summary:
+      'If Black recaptures on d5 with the knight, White sacrifices on f7 and drags the king into the open. One of the most famous attacks in chess.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5
+      Nxd5? {Natural but a mistake: the knight on d5 becomes a target and f7 is left with too few defenders.}
+      6.Nxf7! {The Fried Liver sacrifice.}
+      Kxf7 7.Qf3+ {Checks the king and attacks the pinned d5 knight.}
+      Ke6 {Forced to defend the knight.}
+      8.Nc3 {Piles up on the pinned knight.}
+      Ncb4 {Black defends d5 and threatens Nxc2+.}
+      9.Qe4 {Pins the e5 pawn and hits d5 again.}
+      c6 10.a3 Na6 11.d4 {Opens lines towards the king in the centre. White has a crushing attack.}`,
+  },
+  {
+    id: 'twoknights-traxler',
+    group: 'twoknights',
+    name: 'Traxler: 4.Ng5 Bc5 5.Bxf7+',
+    sides: ['w'],
+    summary:
+      'Black ignores the threat to f7 and counter-attacks f2. White can avoid the wild complications by taking on f7 with the bishop and keeping a safe extra pawn.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5
+      Bc5 {The Traxler Counter-attack: Black lets f7 go and aims at f2.}
+      5.Bxf7+ {The practical choice: grab the pawn and drive the king out.}
+      Ke7 {The king cannot go to f8 since Ne6+ would fork king and queen.}
+      6.Bd5 {The bishop keeps the e6 square and the long diagonal.}
+      Rf8 {Black uses the half-open f-file.}
+      7.O-O d6 8.c3 {White is a pawn up with a safe king. Black's king is awkwardly placed on e7.}`,
+  },
+  {
+    id: 'twoknights-quiet',
+    group: 'twoknights',
+    name: '4.d3: the quiet Two Knights',
+    sides: ['w', 'b'],
+    summary:
+      'White avoids sharp theory and plays a Ruy Lopez-style manoeuvring game. Black develops calmly and expands on the queenside.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6
+      4.d3 {Defends e4 calmly.}
+      Be7 {Solid. 4...Bc5 transposes to the Giuoco Pianissimo.}
+      5.O-O O-O 6.Re1 d6 7.c3
+      Na5 {Hunts the c4 bishop.}
+      8.Bb5 a6 9.Ba4 b5 10.Bc2 c5 {Black has gained queenside space. A strategic battle.}`,
+  },
+  {
+    id: 'twoknights-fourknights',
+    group: 'twoknights',
+    name: '4.Nc3: the fork trick',
+    sides: ['b'],
+    summary:
+      'Against the quiet 4.Nc3, Black has a neat tactic: take on e4 and use the fork ...d5 to win the piece back with a fine position.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6
+      4.Nc3 {The Italian Four Knights. It looks natural but allows a trick.}
+      Nxe4! {The fork trick. Black gives up the knight for a moment.}
+      5.Nxe4 d5 {The pawn forks bishop and knight, winning the piece back.}
+      6.Bd3 dxe4 7.Bxe4 Bd6 {Black has free development and the bishop pair.}
+      8.d4 Nxd4 9.Nxd4 exd4 10.Qxd4 O-O {Black is at least equal, with active pieces.}`,
+  },
+
+  // ───────────────────────────── Sidelines & traps ─────────────────────────────
+  {
+    id: 'side-hungarian',
+    group: 'sidelines',
+    name: 'Hungarian Defence: 3...Be7',
+    sides: ['w'],
+    summary:
+      'A passive but solid choice. White takes the centre with d4 and gains space with d5, getting a pleasant game with no risk.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4
+      Be7 {The Hungarian Defence: solid, but passive.}
+      4.d4 {Take the centre while Black is passive.}
+      d6 5.d5 {Gains space and kicks the knight.}
+      Nb8 6.Bd3 {The bishop steps back to make room for c4.}
+      Nf6 7.c4 O-O 8.Nc3 {White has a big space advantage, like a King's Indian with an extra tempo.}`,
+  },
+  {
+    id: 'side-paris',
+    group: 'sidelines',
+    name: 'Paris Defence: 3...d6',
+    sides: ['w'],
+    summary:
+      'Black defends e5 with a pawn, which shuts in the f8 bishop. White opens the centre with d4 and enjoys free development.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4
+      d6 {Solid but cramped: the f8 bishop is blocked in.}
+      4.d4 {Open the centre while ahead in development.}
+      exd4 5.Nxd4 Nf6 6.Nc3 Be7 7.O-O O-O
+      8.Re1 {White has more space and freer pieces.}`,
+  },
+  {
+    id: 'side-shilling-trap',
+    group: 'sidelines',
+    name: 'Blackburne Shilling: the trap',
+    sides: ['b'],
+    summary:
+      'A cheeky trap for Black. 3...Nd4 invites White to grab e5. If White then takes on f7 too, Black mates on f3. Know it, but do not rely on it against strong players.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4
+      Nd4?! {The Blackburne Shilling Gambit: objectively dubious, but full of traps.}
+      4.Nxe5? {Greedy. White takes the pawn.}
+      Qg5! {Attacks the knight on e5 and the g2 pawn at the same time.}
+      5.Nxf7? {Going for the rook. This loses.}
+      Qxg2 {Attacks the h1 rook.}
+      6.Rf1 Qxe4+ {Check, picking up the e4 pawn.}
+      7.Be2 Nf3# {Smothered mate. The knight cannot be taken because the bishop on e2 is pinned.}`,
+  },
+  {
+    id: 'side-shilling-refute',
+    group: 'sidelines',
+    name: 'Blackburne Shilling: the refutation',
+    sides: ['w'],
+    summary:
+      'Against 3...Nd4 do not take on e5. Trade the knight and open the centre with c3; White gets a strong position.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4?!
+      4.Nxd4! {Trade off the annoying knight.}
+      exd4 5.c3 {Attacks the d4 pawn right away.}
+      Nf6 6.e5 {Kicks the knight before taking on d4.}
+      d5 7.Bb3 {The bishop retreats, keeping its aim at f7.}
+      Ne4 8.cxd4 {White has a strong centre and the better position.}`,
+  },
+]
+
+// Names for key positions, keyed by the moves from the start.
+export const POSITION_NAMES = {
+  '': 'Starting position',
+  'e4': "King's Pawn Opening",
+  'e4 e5': 'Open Game',
+  'e4 e5 Nf3': "King's Knight Opening",
+  'e4 e5 Nf3 Nc6': "King's Knight Opening",
+  'e4 e5 Nf3 Nc6 Bc4': 'Italian Game',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5': 'Giuoco Piano',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3': 'Giuoco Piano',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3': 'Giuoco Pianissimo',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3': 'Giuoco Piano: Moller Attack',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5': 'Giuoco Piano: Advance',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 b4': 'Evans Gambit',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4': 'Evans Gambit Accepted',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6': 'Evans Gambit: Lasker Defence',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6': 'Evans Gambit Declined',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6': 'Two Knights Defence',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5': 'Two Knights: Knight Attack',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5': 'Two Knights: Main Line',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5': 'Two Knights: Fried Liver territory',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7': 'Fried Liver Attack',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5': 'Two Knights: Traxler Counter-attack',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 d3': 'Two Knights: Modern 4.d3',
+  'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3': 'Italian Four Knights',
+  'e4 e5 Nf3 Nc6 Bc4 Be7': 'Hungarian Defence',
+  'e4 e5 Nf3 Nc6 Bc4 d6': 'Paris Defence',
+  'e4 e5 Nf3 Nc6 Bc4 Nd4': 'Blackburne Shilling Gambit',
+}
+
+// Extra explanations, keyed by line id and ply number (1 = White's first move).
+// Used when a move has no inline {comment}. Shared moves need a note only once.
+export const NOTES = {
+  'giuoco-main': {
+    17: 'Trade pawns: leaving the d5 pawn would let Black take on e4 or c4.',
+    21: 'Castle into safety before opening more lines.',
+    22: 'Black also castles; both kings are safe and the fight is about the d4 pawn.',
+  },
+  'giuoco-moller': {
+    24: 'Trade the bishop: it was the only defender of the dark squares, but leaving it lets White take on f6 or e7 later.',
+    28: 'Take the knight. White gets an open h-file for the queen, but has given up a lot of material.',
+    31: 'White wins the bishop back and the e6 pawn digs into Black\'s position.',
+  },
+  'giuoco-e5': {
+    15: 'Recapture and keep a pawn on d4, supporting e5.',
+    17: 'Block the check by offering a bishop trade.',
+    19: 'Recapture, developing the knight towards the centre.',
+  },
+  'giuoco-pianissimo': {
+    11: 'Castle before starting any plans in the centre.',
+    16: 'Black castles too: the slow battle of manoeuvres begins.',
+    20: 'The rook supports e5, which matters once White plays d4.',
+    23: 'Take on e6: Black has to recapture with the rook or accept doubled pawns.',
+  },
+  'evans-lasker': {
+    13: 'Castle and get ready to open the centre.',
+    15: 'Open the d-file while Black\'s king is still in the centre.',
+    16: 'Recapture, keeping a pawn on e5.',
+    18: 'Recapture with the knight. Black\'s king has lost castling rights but queens are off.',
+  },
+  'evans-accepted-exd4': {
+    15: 'Recapture and rebuild the full centre with pawns on d4 and e4.',
+    17: 'Take: opening the e-file is good for the side that is better developed.',
+  },
+  'evans-declined': {
+    11: 'Develop and prepare to jump to d5.',
+    12: 'Black develops and attacks e4.',
+    14: 'Black trades knights, avoiding the pressure on b6.',
+    15: 'Recapture, gaining space in the centre.',
+    17: 'Chase the bishop to a7, where it is less active.',
+    18: 'The bishop keeps its long diagonal towards f2.',
+    19: 'Open the c1 bishop and stop ...Nxf3 doubling ideas from hurting.',
+  },
+  'twoknights-main': {
+    9: 'Take the pawn: anything else lets Black seize the centre.',
+    12: 'Black offers a second pawn to open lines and gain tempi.',
+    13: 'Take it: declining gives Black a free centre.',
+    17: 'The knight has to retreat, it is attacked by the h6 pawn.',
+    19: 'Centralise the knight. Ne5 is active but exposed.',
+    21: 'Strike back in the centre, attacking the e4 pawn base.',
+    23: 'Recapture. White is a pawn up but behind in development.',
+  },
+  'twoknights-morphy': {
+    13: 'The knight has to step back.',
+    16: 'Black takes the bishop pair: the knight has done its job.',
+    17: 'Recapture. White\'s doubled c-pawns control d5 and b5.',
+  },
+  'twoknights-friedliver': {
+    19: 'Stop ...Nxc2+ for good by driving the knight back.',
+  },
+  'twoknights-traxler': {
+    13: 'Castle and keep the extra pawn safely.',
+  },
+  'twoknights-quiet': {
+    9: 'Castle first, there is no hurry in this line.',
+    10: 'Black castles too.',
+    11: 'Support e4 and prepare the slow d4 break.',
+    12: 'Solidify e5 and free the c8 bishop.',
+    13: 'Gives the bishop a retreat square on c2 and prepares d4.',
+    15: 'Keep the bishop: on b5 it is out of reach of the knight.',
+    16: 'Kick the bishop.',
+    17: 'Keep the bishop on the a4-e8 diagonal.',
+    18: 'Gain queenside space with tempo.',
+    19: 'Retreat to c2, where the bishop still eyes the kingside.',
+  },
+  'twoknights-fourknights': {
+    12: 'Take the knight back: the fork has won it back.',
+    16: 'Simplify: take on d4 first.',
+    18: 'Recapture and open the long diagonal for the d6 bishop.',
+  },
+  'side-hungarian': {
+    13: 'Grab more space, building a pawn chain from c4 to e4.',
+  },
+  'side-paris': {
+    9: 'Recapture with the knight, which is strong in the centre.',
+    11: 'Develop, defending e4.',
+    13: 'Castle; White is ahead in space and development.',
+  },
+}
