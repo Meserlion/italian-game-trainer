@@ -26,6 +26,7 @@ export class LearnMode {
 
   // ── Line list ──
   renderList() {
+    this.stopAuto()
     this.lineId = null
     const { app } = this
     app.board.show(START_FEN, { animated: true })
@@ -122,7 +123,9 @@ export class LearnMode {
         <button class="btn icon" data-nav="prev" title="Back (←)" aria-label="Previous move">◀</button>
         <button class="btn icon primary" data-nav="next" title="Next (→)" aria-label="Next move">▶</button>
         <button class="btn icon" data-nav="end" title="End (End)" aria-label="Go to end">⏭</button>
+        <button class="btn auto" data-act="auto" title="Play through automatically (Space)">Autoplay</button>
       </div>`
+    app.controls.querySelector('[data-act=auto]').addEventListener('click', () => this.toggleAuto())
     app.panel.querySelector('[data-act=back]').addEventListener('click', () => this.renderList())
     app.panel.querySelector('[data-act=drill]').addEventListener('click', () => app.go('drill', { lineId: line.id }))
     $$('[data-nav]', app.controls).forEach((b) =>
@@ -131,7 +134,39 @@ export class LearnMode {
     this.update(false)
   }
 
+  unmount() {
+    this.stopAuto()
+  }
+
+  toggleAuto() {
+    if (this.auto) return this.stopAuto()
+    if (this.ply >= this.line.plies.length) this.goto(0)
+    const step = () => {
+      if (this.ply >= this.line.plies.length) return this.stopAuto()
+      this.goto(this.ply + 1)
+      // Give longer comments more reading time.
+      const words = (this.line.plies[this.ply - 1]?.comment || '').split(' ').length
+      this.auto = setTimeout(step, 900 + words * 160)
+    }
+    this.auto = setTimeout(step, 300)
+    this.syncAuto()
+  }
+
+  stopAuto() {
+    clearTimeout(this.auto)
+    this.auto = null
+    this.syncAuto()
+  }
+
+  syncAuto() {
+    const b = this.app.controls.querySelector('[data-act=auto]')
+    if (!b) return
+    b.textContent = this.auto ? 'Pause' : 'Autoplay'
+    b.classList.toggle('primary', !!this.auto)
+  }
+
   nav(where) {
+    this.stopAuto()
     const n = this.line.plies.length
     const target = { start: 0, prev: this.ply - 1, next: this.ply + 1, end: n }[where]
     this.goto(target)
@@ -169,7 +204,8 @@ export class LearnMode {
     q('moves').innerHTML = moveListHtml(line.plies, ply)
     $$('.mv.click', q('moves')).forEach((el) => el.addEventListener('click', () => this.goto(Number(el.dataset.ply))))
     const cur = q('moves').querySelector('.mv.current')
-    cur?.scrollIntoView({ block: 'nearest' })
+    const box = q('moves').querySelector('.movelist')
+    if (cur && box) box.scrollTop = cur.offsetTop - box.offsetTop - box.clientHeight / 2
     const ctl = app.controls
     ctl.querySelector('[data-nav=prev]').disabled = ply === 0
     ctl.querySelector('[data-nav=start]').disabled = ply === 0
@@ -183,6 +219,9 @@ export class LearnMode {
     if (map[e.key]) {
       e.preventDefault()
       this.nav(map[e.key])
+    } else if (e.key === ' ') {
+      e.preventDefault()
+      this.toggleAuto()
     } else if (e.key === 'Escape') this.renderList()
   }
 }
