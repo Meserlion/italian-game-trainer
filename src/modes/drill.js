@@ -207,7 +207,8 @@ export class DrillMode {
     app.panel.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => this.act(b.dataset.act)))
     app.controls.innerHTML = this.finished
       ? `<p class="muted kbd-tip">Press <kbd>Enter</kbd> for the next line</p>`
-      : `<div class="nav-buttons">
+      : `<div class="status mobile-status" data-ref="status-m"></div>
+         <div class="nav-buttons">
            <button class="btn" data-act="hint" title="Hint (H)">💡 Hint</button>
            <button class="btn" data-act="restart" title="Restart line (R)">↻ Restart</button>
            <button class="btn" data-act="skip" title="Skip to another line (N)">Skip →</button>
@@ -275,12 +276,14 @@ export class DrillMode {
   }
 
   updateStatus() {
-    const el = this.app.panel.querySelector('[data-ref=status]')
-    if (!el) return
-    el.hidden = this.finished
-    if (this.finished) return
-    el.className = `status ${this.message.kind}`
-    el.textContent = this.message.text
+    const els = [this.app.panel.querySelector('[data-ref=status]'), this.app.controls.querySelector('[data-ref=status-m]')]
+    for (const el of els) {
+      if (!el) continue
+      el.hidden = this.finished
+      if (this.finished) continue
+      el.className = `status ${this.message.kind}${el.dataset.ref === 'status-m' ? ' mobile-status' : ''}`
+      el.textContent = this.message.text
+    }
   }
 
   onKey(e) {

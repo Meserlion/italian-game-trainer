@@ -23,7 +23,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overflow-x: clip; }
 body {
   font-family: var(--font);
   background:
@@ -116,7 +116,8 @@ kbd {
   60% { transform: translateX(-4px); }
   80% { transform: translateX(2px); }
 }
-.board-controls { min-height: 44px; }
+.board-controls { min-height: 44px; width: min(100%, 560px); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.mobile-status { display: none; width: 100%; text-align: center; }
 .nav-buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
 /* ───────────── Board theme ───────────── */
@@ -316,6 +317,8 @@ h2 .pips { margin-left: 6px; }
   .layout { grid-template-columns: 1fr; padding: 14px; gap: 16px; }
   .board-wrap { width: min(100%, 560px); }
   .panel { max-height: none; }
+  .mobile-status:not([hidden]) { display: block; }
+  .panel .status { display: none; }
   .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 10px 14px; }
   .tabs { order: 3; width: 100%; justify-content: space-between; }
   .tabs a { flex: 1; text-align: center; padding: 6px 4px; }
