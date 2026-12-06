@@ -1,8 +1,14 @@
 export const $ = (sel, root = document) => root.querySelector(sel)
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)]
 
-export function esc(s) {
+/** Escapes text for HTML attributes (exact characters kept). */
+export function attr(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+}
+
+/** Escapes display text. Castling gets non-breaking hyphens so it never wraps. */
+export function esc(s) {
+  return attr(s).replace(/O-O(-O)?/g, (m) => m.replace(/-/g, '‑'))
 }
 
 /** Piece letters in SAN become figurines: Nf3 -> ♘f3. */

@@ -1,4 +1,4 @@
-import { esc, moveListHtml, figurine, $$ } from '../ui/dom.js'
+import { esc, attr, moveListHtml, figurine, $$ } from '../ui/dom.js'
 import { ARROW, tryMove } from '../ui/board.js'
 import { bookMoves, openingName, START_FEN } from '../lib/tree.js'
 import { moveSound } from '../ui/sound.js'
@@ -98,7 +98,7 @@ export class ExploreMode {
             // Say where the move leads: a new opening name, the only line, or the families.
             const dest = openingName([...sans, b.san])
             const info = dest !== openingName(sans) ? dest : names.length === 1 ? names[0].name : groups.join(' · ')
-            return `<button class="book-move" data-san="${esc(b.san)}">
+            return `<button class="book-move" data-san="${attr(b.san)}">
               <span class="book-san">${figurine(b.san)}${esc(b.annotation)}</span>
               <span class="book-info">${esc(info)}</span>
               <span class="book-count" title="Lines through this move">${names.length}</span>
