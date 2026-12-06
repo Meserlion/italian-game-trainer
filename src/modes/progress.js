@@ -1,6 +1,6 @@
-import { esc, levelPips, sideName, $$ } from '../ui/dom.js'
+import { esc, levelPips, sideName, toast, $$ } from '../ui/dom.js'
 import { linesForSide, START_FEN } from '../lib/tree.js'
-import { LEVEL_NAMES, describeDue } from '../lib/progress.js'
+import { LEVEL_NAMES, describeDue, dayKey } from '../lib/progress.js'
 
 /** Mastery overview for the current side. */
 export class ProgressMode {
@@ -62,9 +62,36 @@ export class ProgressMode {
       <div class="panel-actions">
         <button class="btn primary" data-act="drill">Drill due lines</button>
         <button class="btn danger-ghost" data-act="reset">${this.confirmReset ? 'Click again to erase all progress' : 'Reset progress'}</button>
+      </div>
+      <div class="backup">
+        <p class="muted small">Progress is saved in this browser only. Back it up to move it to another device or keep it safe.</p>
+        <div class="panel-actions">
+          <button class="btn" data-act="export">Download backup</button>
+          <button class="btn" data-act="import">Restore from file</button>
+          <input type="file" accept=".json,application/json" data-ref="file" hidden>
+        </div>
       </div>`
     $$('[data-line]', app.panel).forEach((b) => b.addEventListener('click', () => app.go('learn', { lineId: b.dataset.line })))
     app.panel.querySelector('[data-act=drill]').addEventListener('click', () => app.go('drill'))
+    app.panel.querySelector('[data-act=export]').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([app.progress.export()], { type: 'application/json' }))
+      const a = Object.assign(document.createElement('a'), { href: url, download: `italian-trainer-progress-${dayKey(Date.now())}.json` })
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    })
+    const file = app.panel.querySelector('[data-ref=file]')
+    app.panel.querySelector('[data-act=import]').addEventListener('click', () => file.click())
+    file.addEventListener('change', async () => {
+      const f = file.files[0]
+      if (!f) return
+      try {
+        const n = app.progress.import(await f.text())
+        toast(`Progress restored: ${n} line${n === 1 ? '' : 's'}`, 'good')
+        this.render()
+      } catch (err) {
+        toast(err.message, 'bad')
+      }
+    })
     app.panel.querySelector('[data-act=reset]').addEventListener('click', () => {
       if (this.confirmReset) {
         app.progress.reset()

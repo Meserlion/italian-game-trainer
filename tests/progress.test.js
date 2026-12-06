@@ -81,6 +81,25 @@ describe('Progress', () => {
     expect(p.pickNext('w', lines).id).toBe('a')
   })
 
+  it('exports and imports a backup, rejecting junk', () => {
+    const p = new Progress(memoryStorage(), () => 0)
+    p.record('w', 'a', 0)
+    p.record('b', 'c', 1)
+    const backup = p.export()
+    const q = new Progress(memoryStorage(), () => 0)
+    expect(q.import(backup)).toBe(2)
+    expect(q.get('w', 'a')).toEqual(p.get('w', 'a'))
+    expect(q.activity().today).toBe(2)
+    expect(() => q.import('{"hello":1}')).toThrow()
+    expect(() => q.import('not json')).toThrow()
+    expect(q.get('w', 'a').level).toBe(1) // a failed import changes nothing
+    const tampered = JSON.parse(backup)
+    tampered.data['w:a'].level = 99
+    tampered.data['<script>'] = { level: 1 }
+    expect(q.import(JSON.stringify(tampered))).toBe(2)
+    expect(q.get('w', 'a').level).toBe(MAX_LEVEL)
+  })
+
   it('survives broken storage', () => {
     const p = new Progress({ getItem: () => '{nope', setItem: () => { throw new Error('full') } }, () => 0)
     expect(() => p.record('w', 'a', 0)).not.toThrow()

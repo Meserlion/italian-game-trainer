@@ -114,6 +114,36 @@ export class Progress {
     return { total: lines.length, mastered, due, started, fresh: lines.length - started }
   }
 
+  /** Progress as a JSON backup file. */
+  export() {
+    return JSON.stringify({ app: 'italian-game-trainer', version: 1, exported: new Date(this.now()).toISOString(), data: this.data }, null, 1)
+  }
+
+  /** Replaces progress with a backup made by export(). Throws on anything else; returns the number of lines restored. */
+  import(text) {
+    let parsed
+    try {
+      parsed = JSON.parse(text)
+    } catch {
+      throw new Error('That file is not a progress backup.')
+    }
+    const data = parsed?.app === 'italian-game-trainer' && parsed.data
+    if (!data || typeof data !== 'object') throw new Error('That file is not a progress backup.')
+    const clean = {}
+    let lines = 0
+    for (const [k, v] of Object.entries(data)) {
+      if (k === '_days' && v && typeof v === 'object') {
+        clean._days = Object.fromEntries(Object.entries(v).filter(([d, n]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(n)))
+      } else if (/^[wb]:[a-z0-9-]+$/.test(k) && v && ['level', 'due', 'runs', 'clean', 'last'].every((f) => Number.isFinite(v[f]))) {
+        clean[k] = { level: Math.max(0, Math.min(MAX_LEVEL, Math.round(v.level))), due: v.due, runs: v.runs, clean: v.clean, last: v.last }
+        lines++
+      }
+    }
+    this.data = clean
+    this.save()
+    return lines
+  }
+
   reset() {
     this.data = {}
     this.save()

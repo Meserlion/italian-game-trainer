@@ -396,3 +396,7 @@ h2 .pips { margin-left: 6px; }
   font-size: 0.85rem;
   color: var(--muted);
 }
+.toast.good { border-color: var(--good); }
+.toast.bad { border-color: var(--bad); }
+.backup { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.backup .panel-actions { margin-top: 8px; }
