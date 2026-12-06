@@ -4,6 +4,8 @@ Learn the Italian Game (**1.e4 e5 2.Nf3 Nc6 3.Bc4**) from **both sides of the bo
 Play as White against Black's main defences, or as Black against White's main attacks.
 The trainer plays the other side and checks your moves against a curated repertoire.
 
+**Try it: https://meserlion.github.io/italian-game-trainer/**
+
 ![Learn mode: the Fried Liver attack, with the next move arrow and an explanation for every move](docs/screenshot.jpg)
 
 ## Features
@@ -35,6 +37,7 @@ npm install
 npm run dev      # http://localhost:5199
 npm test         # checks every line is legal and explained
 npm run build    # static site in dist/
+npm run deploy   # build and publish to GitHub Pages (gh-pages branch)
 ```
 
 The build is a static site with relative paths, so `dist/` can be hosted anywhere (GitHub Pages, Netlify, a USB stick).

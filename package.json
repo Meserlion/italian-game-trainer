@@ -6,7 +6,8 @@
     "postinstall": "node scripts/copy-assets.mjs",
     "dev": "vite",
     "build": "node scripts/copy-assets.mjs && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "node scripts/deploy.mjs"
   },
   "license": "MIT",
   "description": "Learn the Italian Game chess opening from both sides",
