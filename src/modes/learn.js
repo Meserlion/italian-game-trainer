@@ -109,8 +109,8 @@ export class LearnMode {
         <button class="link back" data-act="back">← All lines</button>
         <p class="eyebrow">${esc(group.name)} · as ${sideName(app.side)}</p>
         <h2>${esc(line.name)}</h2>
-        <p class="summary">${esc(line.summary)}</p>
       </div>
+      <p class="summary">${esc(line.summary)}</p>
       <div class="opening-name" data-ref="name"></div>
       <div class="comment-card" data-ref="comment"></div>
       <div data-ref="moves"></div>

@@ -316,10 +316,12 @@ h2 .pips { margin-left: 6px; }
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; padding: 14px; gap: 16px; }
   .board-wrap { width: min(100%, 560px); }
-  .panel { max-height: none; }
+  .panel { max-height: none; display: flex; flex-direction: column; }
+  .panel > .summary { order: 10; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .panel > .panel-actions { order: 11; }
   .mobile-status:not([hidden]) { display: block; }
   .panel .status { display: none; }
-  .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 10px 14px; }
+  .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 10px 14px; position: static; }
   .tabs { order: 3; width: 100%; justify-content: space-between; }
   .tabs a { flex: 1; text-align: center; padding: 6px 4px; }
 }
