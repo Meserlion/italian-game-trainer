@@ -1,11 +1,11 @@
 import { esc, moveListHtml, levelPips, sideName, figurine, toast } from '../ui/dom.js'
 import { ARROW, tryMove } from '../ui/board.js'
 import { linesForSide, bookMoves, openingName, START_FEN } from '../lib/tree.js'
+import { introPlies } from '../data/repertoire.js'
 import { LEVEL_NAMES, describeDue } from '../lib/progress.js'
 import { sounds, moveSound } from '../ui/sound.js'
 
 const OPPONENT_DELAY = 550
-const INTRO_PLIES = 5 // 1.e4 e5 2.Nf3 Nc6 3.Bc4, or 1.e4 e6 2.d4 d5 3.e5
 const SKIP_KEY = 'italian-trainer.skipIntro'
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -53,7 +53,7 @@ export class DrillMode {
   start(line) {
     const run = ++this.run
     this.line = line
-    this.startPly = this.skipIntro ? INTRO_PLIES : 0
+    this.startPly = this.skipIntro ? introPlies(line.group) : 0 // stops just before the moves the group is about
     this.ply = this.startPly
     this.mistakes = 0
     this.moveErrors = 0 // wrong tries on the current move

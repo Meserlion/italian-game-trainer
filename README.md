@@ -32,8 +32,12 @@ The trainer plays the other side and checks your moves against a curated reperto
 | Two Knights | Fork trick against 4.Nc3 | Black |
 | Sidelines | Hungarian 3...Be7, Paris 3...d6, Blackburne Shilling (trap and refutation) | White / Black |
 | French Advance | 5...Qb6 6.a3 c4, 6...Nh6, 5...Bd7, 4...Qb6 with ...Bb5, 3...b6, 3...Bd7, 3...Ne7, 3...Nc6 | White |
+| Scandinavian | 3...Qa5, 3...Qe5+, 3...Qd8, Modern 2...Nf6 | White |
+| Black's other 2nd moves | Philidor 2...d6, Petrov 2...Nf6 (main line and punishing 3...Nxe4?), 2...Qf6 | White |
+| White's early attacks | 2.Qh5, Bishop's Opening 2.Bc4, Centre Game 2.d4 | Black |
+| Four Knights & Scotch | Scotch Four Knights 4.d4, quiet 4.d3, Classical Scotch 3.d4 exd4 4.Nxd4 Bc5 | Black |
 
-26 lines in total. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
+41 lines in total. The last four families come from real online games at club level: they are the replies that opponents most often play instead of walking into the Italian. Each line says which side trains it: a line where one side blunders, like the Fried Liver, is only drilled by the side that profits.
 
 ## Running it
 
