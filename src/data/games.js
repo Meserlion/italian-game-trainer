@@ -9,6 +9,42 @@
 
 export const GAMES = [
   {
+    id: '2026-12-09-oreqper',
+    date: '2026-12-09',
+    side: 'w',
+    white: 'Meserkion (371)',
+    black: 'oReqper (354)',
+    result: 'Won by resignation',
+    url: 'https://www.chess.com/game/live/189177643010',
+    title: 'Giuoco Piano: a clean Italian win',
+    summary:
+      'A real Italian Game: the Giuoco Piano with 4.c3 and 5.d4, just like the trainer. Black left the book with 4...d6, and 6...d5? was a mistake you could punish harder with 7.exd5!. After the queen trade you collected material calmly and won.',
+    takeaways: [
+      'When a pawn move attacks two things, look at every capture: 7.exd5! hit the c6 knight and kept the extra pawn.',
+      'Your c3 and d4 centre worked exactly as in the Giuoco Piano lines.',
+      'Keep checking for loose pieces: you won a knight and a rook that were left undefended.',
+    ],
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5
+      4.c3 {The Giuoco Piano, as in the trainer: c3 prepares d4.}
+      d6 {Black leaves the book here. The trainer line is 4...Nf6.}
+      5.d4 {Right: build the centre anyway.}
+      exd4 6.cxd4 {You now have the ideal pawn centre on d4 and e4.}
+      d5? {A mistake. The c5 bishop is attacked by your d4 pawn, and Black opens the centre too late. The usual move is 6...Bb6 or 6...Bb4+.}
+      7.dxc5 {Wins the bishop, but Black wins your bishop back.}
+      dxc4 8.Qxd8+ Nxd8 {Queens are off and material is level, but Black's pawns are weak.}
+      9.Nc3 Nf6 10.O-O b6 11.cxb6 cxb6
+      12.Bg5 O-O 13.Bxf6 gxf6 {Black's king is now open.}
+      14.Nd5 Nc6 15.Nxf6+ {You win a pawn with check.}
+      Kg7 16.Nh5+ Kg6 17.Nf4+ Kh6 18.Rac1 Be6 19.Nxe6 fxe6 20.Rxc4 {You also win back the c4 pawn.}
+      Ne5? {This knight is undefended.}
+      21.Nxe5 {A free knight.}
+      Kg5 22.Nd7 Rf4 23.Ra4 b5 24.Ra5 Rxe4 25.Nb6 Re5?
+      26.Nxa8 {And a free rook. Black resigned.}`,
+    better: {
+      13: { san: 'exd5', why: 'Take with the e-pawn: now the c6 knight and the c5 bishop are both attacked, and Black cannot save everything. The engine rates it about +3 for White, against about +1 after 7.dxc5.' },
+    },
+  },
+  {
     id: '2026-12-09-ivanccioo',
     date: '2026-12-09',
     side: 'b',
