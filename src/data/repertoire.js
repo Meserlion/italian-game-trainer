@@ -15,7 +15,17 @@ export const GROUPS = [
   { id: 'twoknights', name: 'Two Knights Defence', blurb: '3...Nf6: Black counter-attacks e4.' },
   { id: 'sidelines', name: 'Sidelines & Traps', blurb: 'Rare third moves for Black and how to meet them.' },
   { id: 'french', name: 'French Defence: Advance', blurb: '1.e4 e6 2.d4 d5 3.e5: when Black answers 1.e4 with 1...e6, White grabs space and cramps the black position.' },
+  // The groups below come from real games: the replies that online opponents actually play
+  // instead of walking into the Italian. `intro` is how many plies "skip the first moves"
+  // auto-plays, so the drill stops just before the opponent's deviation.
+  { id: 'scandi', name: 'Scandinavian (1...d5)', blurb: '1.e4 d5 2.exd5: take the pawn and develop with tempo against the black queen.', intro: 1 },
+  { id: 'black2', name: "Black's other second moves", blurb: 'Philidor 2...d6, Petrov 2...Nf6 and 2...Qf6: when Black does not play 2...Nc6.', intro: 3 },
+  { id: 'white2', name: "White's early attacks", blurb: '2.Qh5, 2.Bc4 and 2.d4: how to meet the quick raids you face as Black.', intro: 2 },
+  { id: 'knights', name: 'Four Knights & Scotch', blurb: '2...Nc6 3.Nc3 or 3.d4: when White skips 3.Bc4.', intro: 4 },
 ]
+
+/** Plies that "skip the first moves" plays for you in a drill. */
+export const introPlies = (groupId) => GROUPS.find((g) => g.id === groupId)?.intro ?? 5
 
 export const LINES = [
   // ───────────────────────────── Giuoco Piano ─────────────────────────────
@@ -504,6 +514,265 @@ export const LINES = [
       fxe5 6.Nxe5 {Recapture with the knight, which is strong on e5.}
       Nxe5 7.dxe5 {The pawn on e5 now cramps Black: the g8 knight has no f6 square and the c8 bishop is still blocked.}`,
   },
+  // ─────────────────────── Scandinavian (as White) ───────────────────────
+  {
+    id: 'scandi-qa5',
+    group: 'scandi',
+    name: 'Main line: 3...Qa5',
+    sides: ['w'],
+    summary:
+      'Black attacks e4 at once and recaptures with the queen. You develop with tempo against it: Nc3, d4, Nf3, Bc4 and Bd2. The queen on a5 keeps getting in the way, and White ends up ahead in development.',
+    moves: `1.e4 d5 {The Scandinavian. Black hits e4 straight away.}
+      2.exd5 {Take the pawn. If Black recaptures with the queen, it can be chased around. 2.e5 is playable, but it gives Black an easy French-like game.}
+      Qxd5 {The usual recapture.}
+      3.Nc3 {Develop with tempo: the knight attacks the queen.}
+      Qa5 {The most popular retreat. The queen is out of the way but can still pin the c3 knight.}
+      4.d4 {Take the centre and open the c1 bishop.}
+      Nf6 5.Nf3 {Develop the kingside so you can castle soon.}
+      c6 {Gives the queen a retreat on c7 and stops Nb5 or Nd5.}
+      6.Bc4 {Your Italian diagonal: the bishop aims at f7.}
+      Bf5 {Black develops the light bishop before closing it in with ...e6.}
+      7.Bd2 {Unpins the c3 knight. Now Nd5 would be a discovered attack on the a5 queen.}
+      e6 8.Qe2 {Gets ready to castle long. White is well ahead in development.}
+      Bb4 9.O-O-O {The king is safe on c1 and the rook joins the d-file.}
+      Nbd7 10.a3 {Ask the bishop at once: it must take on c3 or retreat.}`,
+  },
+  {
+    id: 'scandi-qe5',
+    group: 'scandi',
+    name: '3...Qe5+',
+    sides: ['w'],
+    summary:
+      'A favourite below 1000: the queen gives check. Block with the bishop, then hit the queen again with Nf3. Castle, take the centre with d4, and use h3 to ask the g4 bishop. You come out with the bishop pair and a lead in development.',
+    moves: `1.e4 d5 2.exd5 Qxd5 3.Nc3
+      Qe5+ {Check, but it costs Black another tempo.}
+      4.Be2 {Block with the bishop. It wanted to develop anyway, and Nf3 is coming with tempo.}
+      Nf6 5.Nf3 {The queen is attacked again.}
+      Qa5 6.O-O {Castle. You have three pieces out, Black has one.}
+      c6 7.d4 {Now take the centre.}
+      Bg4 8.h3 {Put the question to the bishop.}
+      Bxf3 9.Bxf3 {You get the bishop pair, and the f3 bishop eyes the long diagonal.}
+      e6 10.Bf4 {Develop the last minor piece. White is clearly better: more space, two bishops and a safe king.}`,
+  },
+  {
+    id: 'scandi-qd8',
+    group: 'scandi',
+    name: '3...Qd8',
+    sides: ['w'],
+    summary:
+      'The queen goes all the way home. That is solid, but it means White has gained two tempi. Take the centre, develop, castle and enjoy the extra space.',
+    moves: `1.e4 d5 2.exd5 Qxd5 3.Nc3
+      Qd8 {The safest square for the queen, but it is back where it started.}
+      4.d4 {You have a free hand in the centre.}
+      Nf6 5.Nf3 {Simple development.}
+      Bg4 {Pins the knight against the queen.}
+      6.Be2 {Breaks the pin and prepares to castle.}
+      e6 7.O-O {Castle first.}
+      Be7 8.h3 {Ask the bishop: take on f3 or retreat.}
+      Bh5 9.Be3 {Finish development. White has more space and an easy game.}`,
+  },
+  {
+    id: 'scandi-nf6',
+    group: 'scandi',
+    name: 'Modern: 2...Nf6',
+    sides: ['w'],
+    summary:
+      'Black recaptures with the knight instead of the queen. Build a centre with d4 and Nf3, castle, then kick the d5 knight with c4. White gets a space advantage with no risk.',
+    moves: `1.e4 d5 2.exd5
+      Nf6 {The Modern Scandinavian: Black will take back with the knight.}
+      3.d4 {Take the centre while Black spends a move recapturing.}
+      Nxd5 4.Nf3 {Develop and keep it simple.}
+      Bg4 5.Be2 {Break the pin before it starts and get ready to castle.}
+      e6 6.O-O {King safety first.}
+      Nc6 7.c4 {Kick the knight out of the centre with tempo.}
+      Nb6 8.Nc3 {Defend d5 and develop.}
+      Be7 9.d5! {Strike now: the pawn attacks the c6 knight and opens lines while Black's king is still in the centre.}
+      exd5 10.cxd5 {Recapture. The c6 knight is attacked again.}
+      Bxf3 11.Bxf3 {Take back with the bishop: you keep the bishop pair.}
+      Ne5 12.Be4 {Keep the bishop on the long diagonal. White has more space and better pieces.}`,
+  },
+
+  // ─────────────────────── Black's other second moves (as White) ───────────────────────
+  {
+    id: 'black2-philidor',
+    group: 'black2',
+    name: 'Philidor Defence: 2...d6',
+    sides: ['w'],
+    summary:
+      'Black defends e5 with a pawn, which shuts in the f8 bishop. Hit the centre at once with 3.d4, take back with the knight, and develop with Nc3, Bf4, Qd2 and castling long. White gets more space and freer pieces.',
+    moves: `1.e4 e5 2.Nf3
+      d6 {The Philidor Defence: solid but passive.}
+      3.d4 {Strike in the centre. 3.Bc4 is fine too, and it sets a trap: 3...Bg4? 4.Nc3 g6? 5.Nxe5! is Legal's mate.}
+      exd4 {Black gives up the centre, the most common reply.}
+      4.Nxd4 {Take back. The knight is strong on d4.}
+      Nf6 5.Nc3 {Defend e4 and develop.}
+      Be7 6.Bf4 {Develop actively and put pressure on d6. 6.Bc4 is also fine, but the bishop does less against this solid set-up.}
+      O-O 7.Qd2 {Connect the rooks and get ready to castle long.}
+      Nc6 8.O-O-O {Castle long. White has more space and can later attack on the kingside with f3, g4 and h4.}`,
+  },
+  {
+    id: 'black2-petrov',
+    group: 'black2',
+    name: 'Petrov Defence: 3.Nxe5 d6',
+    sides: ['w'],
+    summary:
+      'Black copies you and attacks e4. Take on e5 first, retreat when kicked, then use d4, Bd3, castling and c4 to put pressure on the e4 knight and the d5 pawn.',
+    moves: `1.e4 e5 2.Nf3
+      Nf6 {The Petrov: Black counter-attacks e4 instead of defending e5.}
+      3.Nxe5 {Take the pawn. Nothing defends e5.}
+      d6 {The right order: kick the knight first, then take on e4.}
+      4.Nf3 {Back to safety.}
+      Nxe4 {Black wins the pawn back.}
+      5.d4 {Take the centre and take squares away from the e4 knight.}
+      d5 6.Bd3 {Develop with pressure on the e4 knight.}
+      Nc6 7.O-O {Castle before opening the centre.}
+      Be7 8.c4 {Hit the d5 pawn that holds up the e4 knight.}
+      Nb4 9.Be2 {Keep the bishop. Black's knights look active, but they can be pushed back.}
+      O-O 10.Nc3 {Add another attacker on e4 and d5. White has the easier game.}`,
+  },
+  {
+    id: 'black2-petrov-trap',
+    group: 'black2',
+    name: 'Petrov: punishing 3...Nxe4?',
+    sides: ['w'],
+    summary:
+      'A very common mistake: Black copies you once too often with 3...Nxe4. After 4.Qe2! the e4 knight is pinned. If it moves, Nc6+ wins the queen; if Black defends, White wins a pawn.',
+    moves: `1.e4 e5 2.Nf3 Nf6 3.Nxe5
+      Nxe4? {Copying again. This loses a pawn.}
+      4.Qe2! {Pins along the e-file. If the knight moves, 5.Nc6+ is a discovered check that wins the queen.}
+      Qe7 {The only good defence.}
+      5.Qxe4 {Take the knight.}
+      d6 {Black attacks your knight and pins it to the queen.}
+      6.d4 {Defend the knight once more.}
+      dxe5 7.dxe5 {You are a pawn up.}
+      Nc6 8.Bb5 {Pin the knight and develop. Black has no good way to win the pawn back.}`,
+  },
+  {
+    id: 'black2-qf6',
+    group: 'black2',
+    name: '2...Qf6',
+    sides: ['w'],
+    summary:
+      'Black defends e5 with the queen. It looks natural, but the queen takes f6 from the knight and becomes a target. Develop fast, threaten Nd5, open the centre with d4 and hit the queen again with Bg5.',
+    moves: `1.e4 e5 2.Nf3
+      Qf6 {Defends e5, but the queen comes out early and blocks the g8 knight.}
+      3.Nc3 {Develop, threatening Nd5, which would hit the queen and the c7 pawn.}
+      c6 {Stops Nd5.}
+      4.d4 {Open the centre while Black's queen is in the way.}
+      d6 5.Bg5! {Develop with tempo: the bishop attacks the queen.}
+      Qg6 6.dxe5 {Open the centre. If 6...dxe5, 7.Nxe5! wins a pawn and hits the queen.}
+      Bg4 7.Qd2 {Defend and connect. If Black takes on f3, recapture with the g-pawn and the g-file opens for your rook.}
+      Bxf3 8.gxf3 {The doubled pawns do not matter: you have the bishop pair and a big lead in development.}
+      Nd7 9.exd6 {Clear the centre. White is clearly better.}`,
+  },
+
+  // ─────────────────────── White's early attacks (as Black) ───────────────────────
+  {
+    id: 'white2-qh5',
+    group: 'white2',
+    name: 'Queen raid: 2.Qh5',
+    sides: ['b'],
+    summary:
+      'White brings the queen out early to attack e5 and f7. Defend e5 with 2...Nc6, block the f7 threat with ...g6 and ...Nf6, and develop with tempo against the queen. Never 2...Nf6??, which drops e5 with check.',
+    moves: `1.e4 e5
+      2.Qh5 {The early queen raid. It attacks e5 and f7.}
+      Nc6! {Defend e5 with a developing move. Not 2...Nf6??: 3.Qxe5+ wins the pawn with check.}
+      3.Bc4 {Now Qxf7# is threatened.}
+      g6 {Stop the mate and kick the queen at the same time. 3...Nh6 also stops it, but the knight is badly placed on the rim.}
+      4.Qf3 {The queen comes back to f3 with the same threat on f7.}
+      Nf6 {Block with a developing move. Now f7 is safe.}
+      5.Ne2 {White's knight cannot go to f3, the queen is there.}
+      Bg7 {The bishop is strong on the long diagonal and prepares castling.}
+      6.Nbc3 d6 {Solid. Black has an easy game and White's queen is misplaced.}
+      7.d3 Bg4 {Hit the queen again. Every move the queen spends running is a free move for you.}
+      8.Qg3 O-O {Castle. Black is fully developed and at least equal.}`,
+  },
+  {
+    id: 'white2-bc4',
+    group: 'white2',
+    name: "Bishop's Opening: 2.Bc4",
+    sides: ['b'],
+    summary:
+      'White aims the bishop at f7 straight away. Attack e4 with ...Nf6, prepare ...d5 with ...c6, and take the centre. Then trade on e4 and gain queenside space with ...a5.',
+    moves: `1.e4 e5
+      2.Bc4 {The Bishop's Opening: f7 is the target.}
+      Nf6 {Develop and attack e4.}
+      3.d3 {Defends e4.}
+      c6 {Prepares ...d5 to take the centre and block the c4 bishop.}
+      4.Nf3 d5 {Strike now, while White is slow.}
+      5.Bb3 {The bishop steps out of the attack.}
+      Bd6 {Defend e5 and get ready to castle.}
+      6.O-O dxe4 {Release the tension now. The b3 bishop then hits a solid wall on c6 and e6 can be covered.}
+      7.dxe4 a5 {Threatens ...a4, chasing the bishop off its diagonal.}
+      8.a4 O-O {Castle. Black is at least equal and has a firm hold on e5.}`,
+  },
+  {
+    id: 'white2-center',
+    group: 'white2',
+    name: 'Centre Game: 2.d4',
+    sides: ['b'],
+    summary:
+      'Take on d4 and develop with tempo against the white queen. Pin the c3 knight with ...Bb4, castle and pile up on e4 with ...Re8.',
+    moves: `1.e4 e5
+      2.d4 {The Centre Game.}
+      exd4 {Take. If the queen recaptures, you can develop with tempo against it.}
+      3.Qxd4 Nc6 {Develop and hit the queen.}
+      4.Qe3 Nf6 {Develop and attack e4.}
+      5.Nc3 Bb4 {Pin the knight that defends e4.}
+      6.Bd2 O-O {Castle. ...Re8 next adds a third attacker on e4.}
+      7.O-O-O Re8 {Pressure on e4 and the e-file. Black is comfortable.}`,
+  },
+
+  // ─────────────────────── Four Knights & Scotch (as Black) ───────────────────────
+  {
+    id: 'knights-scotch4',
+    group: 'knights',
+    name: 'Scotch Four Knights: 4.d4',
+    sides: ['b'],
+    summary:
+      'After 3.Nc3 Nf6 4.d4, take on d4, pin the c3 knight and strike back with ...d5. Black gets a sound centre and equal play.',
+    moves: `1.e4 e5 2.Nf3 Nc6
+      3.Nc3 {The Three Knights. Against 3.Nc3 Nf6 4.Bc4, the fork trick 4...Nxe4! works.}
+      Nf6 {The Four Knights: the most natural reply.}
+      4.d4 {The Scotch Four Knights.}
+      exd4 {Take: White was attacking e5 twice.}
+      5.Nxd4 Bb4 {Pin the c3 knight, so e4 is loose.}
+      6.Nxc6 bxc6 {Take towards the centre.}
+      7.Bd3 d5 {Hit the centre at once.}
+      8.exd5 cxd5 {Black has a strong pawn on d5.}
+      9.O-O O-O {Both kings are safe.}
+      10.Bg5 c6 {Solid: d5 is secure and Black is equal.}`,
+  },
+  {
+    id: 'knights-d3',
+    group: 'knights',
+    name: 'Four Knights: quiet 4.d3',
+    sides: ['b'],
+    summary:
+      'When White plays slowly with 4.d3, take the centre with ...d5. After the trade on d5, develop with ...Be7 and castle. Black has the easier game.',
+    moves: `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6
+      4.d3 {Solid but passive.}
+      d5 {Take the centre while White is slow.}
+      5.exd5 Nxd5 {The knight is strong in the centre.}
+      6.Be2 Be7 {Develop and get ready to castle.}
+      7.O-O O-O {Black is comfortable, with a good share of the centre.}`,
+  },
+  {
+    id: 'knights-scotch',
+    group: 'knights',
+    name: 'Scotch Game: 3.d4',
+    sides: ['b'],
+    summary:
+      'Against 3.d4 always take on d4. Then hit the d4 knight with ...Bc5 and ...Qf6, develop the g8 knight to e7, and castle.',
+    moves: `1.e4 e5 2.Nf3 Nc6
+      3.d4 {The Scotch: White opens the centre at once.}
+      exd4 {Always take. 3...Nf6 4.d5 or 3...Bb4+ lets White gain space with tempo.}
+      4.Nxd4 Bc5 {The Classical Scotch: hit the d4 knight.}
+      5.Be3 Qf6 {Add a second attacker on d4.}
+      6.c3 Nge7 {Develop, keeping f6 for the queen.}
+      7.Bc4 O-O {Castle.}
+      8.O-O Bb6 {The bishop steps out of reach of b4 and keeps the pressure on d4. Equal.}`,
+  },
 ]
 
 // Names for key positions, keyed by the moves from the start.
@@ -545,6 +814,23 @@ export const POSITION_NAMES = {
   'e4 e6 d4 d5 e5 Bd7': 'French Advance: 3...Bd7',
   'e4 e6 d4 d5 e5 Ne7': 'French Advance: 3...Ne7',
   'e4 e6 d4 d5 e5 Nc6': 'French Advance: 3...Nc6',
+  'e4 d5': 'Scandinavian Defence',
+  'e4 d5 exd5 Qxd5 Nc3 Qa5': 'Scandinavian: 3...Qa5',
+  'e4 d5 exd5 Qxd5 Nc3 Qe5+': 'Scandinavian: 3...Qe5+',
+  'e4 d5 exd5 Qxd5 Nc3 Qd8': 'Scandinavian: 3...Qd8',
+  'e4 d5 exd5 Nf6': 'Scandinavian: Modern 2...Nf6',
+  'e4 e5 Nf3 d6': 'Philidor Defence',
+  'e4 e5 Nf3 Nf6': 'Petrov Defence',
+  'e4 e5 Nf3 Nf6 Nxe5 Nxe4': 'Petrov: 3...Nxe4?',
+  'e4 e5 Nf3 Qf6': "King's Knight Opening: 2...Qf6",
+  'e4 e5 Qh5': "Parham Attack (2.Qh5)",
+  'e4 e5 Bc4': "Bishop's Opening",
+  'e4 e5 d4': 'Centre Game',
+  'e4 e5 Nf3 Nc6 Nc3': 'Three Knights',
+  'e4 e5 Nf3 Nc6 Nc3 Nf6': 'Four Knights',
+  'e4 e5 Nf3 Nc6 Nc3 Nf6 d4': 'Scotch Four Knights',
+  'e4 e5 Nf3 Nc6 d4': 'Scotch Game',
+  'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5': 'Scotch: Classical',
 }
 
 // Extra explanations, keyed by line id and ply number (1 = White's first move).

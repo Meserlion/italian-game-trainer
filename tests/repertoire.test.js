@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Chess } from 'chess.js'
-import { LINES, GROUPS, POSITION_NAMES, NOTES } from '../src/data/repertoire.js'
+import { LINES, GROUPS, POSITION_NAMES, NOTES, introPlies } from '../src/data/repertoire.js'
 import { buildRepertoire, parseMoves, fenKey, openingName, formatSans } from '../src/lib/tree.js'
 
 describe('parseMoves', () => {
@@ -25,9 +25,10 @@ describe('repertoire', () => {
   })
 
   it('every line is legal and starts with its opening', () => {
-    const START = { french: 'e4 e6 d4 d5 e5' }
+    const START = { french: 'e4 e6 d4 d5 e5', scandi: 'e4 d5 exd5', black2: 'e4 e5 Nf3', white2: 'e4 e5', knights: 'e4 e5 Nf3 Nc6' }
     for (const line of rep.lines) {
-      expect(line.plies.slice(0, 5).map((p) => p.san).join(' '), line.id).toBe(START[line.group] || 'e4 e5 Nf3 Nc6 Bc4')
+      const start = START[line.group] || 'e4 e5 Nf3 Nc6 Bc4'
+      expect(line.plies.map((p) => p.san).join(' ').startsWith(start + ' '), line.id).toBe(true)
       expect(line.plies.length, line.id).toBeGreaterThanOrEqual(8)
     }
   })
@@ -90,6 +91,15 @@ describe('repertoire', () => {
   it('positions map links fens to moves', () => {
     const start = rep.positions.get(fenKey(new Chess().fen()))
     expect([...start.moves.keys()]).toEqual(['e4'])
+  })
+
+  it('each group stops the intro before its first branching move', () => {
+    for (const g of GROUPS) {
+      const ls = rep.lines.filter((l) => l.group === g.id)
+      const n = introPlies(g.id)
+      const intros = new Set(ls.map((l) => l.plies.slice(0, n).map((p) => p.san).join(' ')))
+      expect(intros.size, g.id).toBe(1)
+    }
   })
 
   it('formats move text', () => {
