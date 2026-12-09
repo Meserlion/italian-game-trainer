@@ -5,6 +5,9 @@ import { GAMES } from '../data/games.js'
 import { buildGame } from '../lib/games.js'
 import { moveSound } from '../ui/sound.js'
 
+/** A move worth stopping at: one with a better move, or marked as a mistake. */
+const keyMoment = (p) => !!p.better || p.annotation?.includes('?')
+
 /** Replay reviewed games move by move, with the coach's notes and the better moves. */
 export class GamesMode {
   constructor(app, opts) {
@@ -48,20 +51,26 @@ export class GamesMode {
   }
 
   open(id) {
+    this.openGame(this.games.find((g) => g.id === id))
+  }
+
+  /** Shows a built game. `back` is the label of the button that returns to the list. */
+  openGame(game, { back = '← All games' } = {}) {
     const { app } = this
-    this.game = this.games.find((g) => g.id === id)
+    this.game = game
     this.ply = 0
     this.showBetter = false
     const g = this.game
     app.board.setOrientation(g.side)
     app.panel.innerHTML = `
       <div class="panel-head">
-        <button class="link back" data-act="back">← All games</button>
+        <button class="link back" data-act="back">${esc(back)}</button>
         <p class="eyebrow">${esc(g.date)} · as ${sideName(g.side)} · ${esc(g.result)}</p>
         <h2>${esc(g.title)}</h2>
         <p class="muted">${esc(g.white)} vs ${esc(g.black)} · <a href="${esc(g.url)}" target="_blank" rel="noopener">open on chess.com</a></p>
       </div>
-      <p class="summary">${esc(g.summary)}</p>
+      ${g.summary ? `<p class="summary">${esc(g.summary)}</p>` : ''}
+      ${g.extraHtml || ''}
       <div class="opening-name" data-ref="name"></div>
       <div class="comment-card" data-ref="comment"></div>
       <div data-ref="moves"></div>
@@ -83,7 +92,7 @@ export class GamesMode {
   nav(where) {
     const n = this.game.plies.length
     if (where === 'miss') {
-      const i = this.game.plies.findIndex((p, j) => j + 1 > this.ply && p.better)
+      const i = this.game.plies.findIndex((p, j) => j + 1 > this.ply && keyMoment(p))
       return this.goto(i < 0 ? n : i + 1, true)
     }
     this.goto({ start: 0, prev: this.ply - 1, next: this.ply + 1, end: n }[where])
@@ -148,7 +157,7 @@ export class GamesMode {
     ctl.querySelector('[data-nav=start]').disabled = ply === 0
     ctl.querySelector('[data-nav=next]').disabled = ply === game.plies.length
     ctl.querySelector('[data-nav=end]').disabled = ply === game.plies.length
-    ctl.querySelector('[data-nav=miss]').disabled = !game.plies.some((p, j) => j + 1 > ply && p.better)
+    ctl.querySelector('[data-nav=miss]').disabled = !game.plies.some((p, j) => j + 1 > ply && keyMoment(p))
   }
 
   onKey(e) {
