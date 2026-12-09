@@ -41,7 +41,7 @@ export const GAMES = [
       Kg5 22.Nd7 Rf4 23.Ra4 b5 24.Ra5 Rxe4 25.Nb6 Re5?
       26.Nxa8 {And a free rook. Black resigned.}`,
     better: {
-      13: { san: 'exd5', why: 'Take with the e-pawn: now the c6 knight and the c5 bishop are both attacked, and Black cannot save everything. The engine rates it about +3 for White, against about +1 after 7.dxc5.' },
+      13: { san: 'exd5', why: 'Take with the e-pawn: now the c6 knight and the c5 bishop are both attacked, and Black cannot save everything. The engine rates it about +3 for White, against less than +1 after 7.dxc5.' },
     },
   },
   {
