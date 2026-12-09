@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn the Italian Game chess opening from both sides, plus the French Advance for White: guided lessons, drills with spaced repetition and an opening explorer." />
+    <meta name="theme-color" content="#15171a" />
+    <meta property="og:title" content="Italian Game Trainer" />
+    <meta property="og:description" content="Learn the Italian Game from both sides: lessons, drills and spaced repetition." />
+    <title>Italian Game Trainer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♗</text></svg>" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Italian Trainer" />
+    <link rel="stylesheet" href="./cm-assets/chessboard.css" />
+    <link rel="stylesheet" href="./cm-assets/extensions/markers/markers.css" />
+    <link rel="stylesheet" href="./cm-assets/extensions/arrows/arrows.css" />
+    <script type="module" crossorigin src="./assets/index-CJ5ejSeJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5BD_0v_.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#learn" aria-label="Italian Game Trainer home">
+        <span class="brand-mark" aria-hidden="true">♗</span>
+        <span class="brand-text">
+          <strong>Italian Game Trainer</strong>
+          <small>Italian Game · French Advance</small>
+        </span>
+      </a>
+      <nav class="tabs" aria-label="Mode">
+        <a href="#learn" data-mode="learn">Learn</a>
+        <a href="#drill" data-mode="drill">Drill</a>
+        <a href="#explore" data-mode="explore">Explore</a>
+        <a href="#puzzles" data-mode="puzzles">Puzzles</a>
+        <a href="#play" data-mode="play">Play</a>
+        <a href="#last" data-mode="last">Last game</a>
+        <a href="#games" data-mode="games">Games</a>
+        <a href="#progress" data-mode="progress">Progress</a>
+      </nav>
+      <div class="top-actions">
+        <div class="side-toggle" role="group" aria-label="Train as">
+          <span class="side-label">Train as</span>
+          <button type="button" data-side="w" aria-pressed="true"><i class="pawn w"></i>White</button>
+          <button type="button" data-side="b" aria-pressed="false"><i class="pawn b"></i>Black</button>
+        </div>
+        <button type="button" class="icon-btn" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+        <button type="button" class="icon-btn" id="sound-toggle" title="Sound on/off (M)" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <noscript><p style="padding:24px">The Italian Game Trainer needs JavaScript to run.</p></noscript>
+    <main class="layout">
+      <section class="board-col">
+        <div class="board-wrap">
+          <div id="board" class="board" role="application" aria-label="Chess board. Drag or click pieces to move."></div>
+        </div>
+        <div class="board-controls" id="board-controls"></div>
+      </section>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="help" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
+        <h2 id="help-title">Keyboard shortcuts</h2>
+        <dl class="keys">
+          <dt><kbd>1</kbd> to <kbd>8</kbd></dt><dd>Learn, Drill, Explore, Puzzles, Play, Progress, Games, Last game</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step through moves (Learn, Explore)</dd>
+          <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Jump to the start or end of a line</dd>
+          <dt><kbd>Space</kbd></dt><dd>Autoplay a line in Learn</dd>
+          <dt><kbd>H</kbd></dt><dd>Hint in a drill (press twice to see the move)</dd>
+          <dt><kbd>R</kbd></dt><dd>Restart the drill</dd>
+          <dt><kbd>N</kbd> / <kbd>Enter</kbd></dt><dd>Next line or next puzzle</dd>
+          <dt><kbd>B</kbd></dt><dd>Take back a move (Play)</dd>
+          <dt><kbd>F</kbd></dt><dd>Flip the board</dd>
+          <dt><kbd>M</kbd></dt><dd>Sound on or off</dd>
+          <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+        </dl>
+        <p class="muted">Move pieces by dragging, or click a piece and then its destination.</p>
+      </div>
+    </div>
+  </body>
+</html>
