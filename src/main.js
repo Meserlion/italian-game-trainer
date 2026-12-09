@@ -10,6 +10,7 @@ import { ExploreMode } from './modes/explore.js'
 import { ProgressMode } from './modes/progress.js'
 import { PuzzleMode } from './modes/puzzles.js'
 import { PlayMode } from './modes/play.js'
+import { GamesMode } from './modes/games.js'
 
 const SIDE_KEY = 'italian-trainer.side'
 
@@ -37,7 +38,7 @@ const app = {
   },
 }
 
-const MODES = { learn: LearnMode, drill: DrillMode, explore: ExploreMode, puzzles: PuzzleMode, play: PlayMode, progress: ProgressMode }
+const MODES = { learn: LearnMode, drill: DrillMode, explore: ExploreMode, puzzles: PuzzleMode, play: PlayMode, progress: ProgressMode, games: GamesMode }
 
 function route() {
   const name = location.hash.slice(1).split('/')[0] || 'learn'
@@ -85,7 +86,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === '?' || (e.key === '/' && e.shiftKey)) return toggleHelp()
   if (e.key === 'Escape' && !$('#help').hidden) return toggleHelp(false)
-  const n = { 1: 'learn', 2: 'drill', 3: 'explore', 4: 'puzzles', 5: 'play', 6: 'progress' }[e.key]
+  const n = { 1: 'learn', 2: 'drill', 3: 'explore', 4: 'puzzles', 5: 'play', 6: 'progress', 7: 'games' }[e.key]
   if (n) return app.go(n)
   app.mode?.onKey?.(e)
 })
